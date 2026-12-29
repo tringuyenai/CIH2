@@ -1,1 +1,2235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập QLCL – ATNB &amp; Phản vệ (CIH)</title>
+<style>
+  :root {
+    --bg: #f4f7f9;
+    --surface: #ffffff;
+    --surface-2: #edf2f5;
+    --surface-3: #e2e8ee;
+    --text: #13202a;
+    --text-muted: #526675;
+    --border: #d5e0e6;
+    --primary: #0f766e;
+    --primary-hover: #0d625b;
+    --primary-soft: #e6f4f2;
+    --accent: #0284c7;
+    --accent-soft: #e0f2fe;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --warn-border: #f59e0b;
+    --danger: #be123c;
+    --danger-bg: #ffe4e6;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --star: #d97706;
+    --shadow: 0 2px 10px rgba(15, 35, 50, 0.06);
+    --shadow-lg: 0 8px 28px rgba(15, 35, 50, 0.09);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  [data-theme="dark"] {
+    --bg: #0c141a;
+    --surface: #132029;
+    --surface-2: #1a2b36;
+    --surface-3: #223846;
+    --text: #e6eff5;
+    --text-muted: #96adbd;
+    --border: #263d4c;
+    --primary: #14b8a6;
+    --primary-hover: #2dd4bf;
+    --primary-soft: rgba(20, 184, 166, 0.16);
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.15);
+    --warn: #fbbf24;
+    --warn-bg: rgba(245, 158, 11, 0.15);
+    --warn-border: #d97706;
+    --danger: #fb7185;
+    --danger-bg: rgba(225, 29, 72, 0.18);
+    --success: #4ade80;
+    --success-bg: rgba(34, 197, 94, 0.18);
+    --star: #fbbf24;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.42);
+  }
 
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, select, input {
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  /* Header */
+  .app-header {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 10px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 220px; }
+  .brand-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff; font-weight: 800; font-size: 15px;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand small { display: block; font-size: 11.5px; color: var(--text-muted); }
+
+  .header-stats {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .progress-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface-2);
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 600;
+  }
+  .progress-bar-mini {
+    width: 72px; height: 7px; background: var(--surface-3);
+    border-radius: 999px; overflow: hidden;
+  }
+  .progress-bar-mini > div {
+    height: 100%; background: var(--primary); width: 0%; transition: width .25s ease;
+  }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 11px; border-radius: var(--radius-sm);
+    cursor: pointer; font-size: 12.5px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: background .15s, border-color .15s;
+  }
+  .icon-btn:hover { background: var(--surface-2); border-color: var(--primary); }
+
+  /* Tabs */
+  .tabs-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .tabs {
+    max-width: 1200px; margin: 0 auto; padding: 0 16px;
+    display: flex; gap: 4px; overflow-x: auto;
+  }
+  .tab-btn {
+    border: none; background: transparent; cursor: pointer;
+    padding: 11px 14px; font-size: 13.5px; font-weight: 600;
+    color: var(--text-muted); white-space: nowrap;
+    border-bottom: 2.5px solid transparent;
+    transition: color .15s, border-color .15s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  /* Main Container */
+  .container { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
+
+  /* Filter Panel */
+  .filter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .filter-row {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  }
+  .filter-row + .filter-row { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .filter-group { display: flex; flex-direction: column; gap: 4px; min-width: 150px; flex: 1; }
+  .filter-group.wide { flex: 2; min-width: 220px; }
+  .filter-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: .03em; }
+  select, input[type="text"], input[type="number"] {
+    width: 100%; padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+  }
+  select:focus, input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+
+  .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface);
+    padding: 5px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all .15s;
+  }
+  .chip:hover { border-color: var(--primary); }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .chip.accent.active { background: var(--accent); border-color: var(--accent); }
+  .toggle-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; color: var(--text); cursor: pointer;
+    background: var(--surface-2); padding: 5px 10px; border-radius: var(--radius-sm);
+    user-select: none;
+  }
+  .filter-summary {
+    margin-left: auto; font-size: 12.5px; color: var(--text-muted); font-weight: 600;
+  }
+  .filter-summary strong { color: var(--primary); }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    font-weight: 600; font-size: 13.5px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: all .15s;
+  }
+  .btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--primary); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+  .btn-success { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+  .btn-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+  .btn-sm { padding: 5px 9px; font-size: 12px; }
+
+  /* Badges */
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700;
+  }
+  .b-source { background: var(--accent-soft); color: var(--accent); }
+  .b-cat { background: var(--surface-2); color: var(--text-muted); }
+  .b-id { background: var(--surface-3); color: var(--text); font-family: ui-monospace, monospace; }
+  .b-cl { background: var(--primary-soft); color: var(--primary); }
+  .b-mr { background: #ede9fe; color: #6d28d9; }
+  [data-theme="dark"] .b-mr { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; }
+  .b-flag { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+  .b-dup { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+
+  /* Flashcard */
+  .fc-wrap { max-width: 820px; margin: 0 auto; }
+  .fc-topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
+  }
+  .fc-counter { font-size: 14px; font-weight: 700; }
+  .fc-jump { display: flex; align-items: center; gap: 6px; }
+  .fc-jump input { width: 72px; padding: 5px 8px; text-align: center; }
+
+  .flashcard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-lg);
+    min-height: 290px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    gap: 14px;
+    transition: border-color .2s;
+  }
+  .fc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .star-btn {
+    border: none; background: transparent; cursor: pointer;
+    font-size: 24px; line-height: 1; color: var(--border);
+    padding: 2px 4px; transition: transform .12s, color .12s;
+  }
+  .star-btn:hover { transform: scale(1.12); }
+  .star-btn.starred { color: var(--star); }
+
+  .fc-question {
+    font-size: 19px; font-weight: 700; line-height: 1.48;
+    margin: 4px 0; cursor: pointer;
+  }
+  .fc-options {
+    display: flex; flex-direction: column; gap: 7px; margin-top: 4px;
+  }
+  .fc-opt {
+    padding: 8px 12px; border-radius: var(--radius-sm);
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .fc-opt.correct { background: var(--success-bg); border-color: var(--success); font-weight: 700; }
+
+  .fc-answer-box {
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-sm);
+    padding: 13px 15px;
+    font-size: 15px; line-height: 1.55;
+  }
+  .fc-answer-box .ans-label {
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+    color: var(--primary); margin-bottom: 4px; letter-spacing: .04em;
+  }
+  .fc-flag-box {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 13px; color: var(--warn);
+  }
+  .fc-actions {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    align-items: center; justify-content: space-between;
+    margin-top: 12px;
+  }
+  .status-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .status-btn {
+    border: 1px solid var(--border); background: var(--surface);
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .status-btn.s-new.active { background: var(--surface-3); border-color: var(--text-muted); }
+  .status-btn.s-review.active { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+  .status-btn.s-known.active { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+
+  .shortcuts-hint {
+    margin-top: 12px; text-align: center; font-size: 12px; color: var(--text-muted);
+  }
+  kbd {
+    background: var(--surface); border: 1px solid var(--border);
+    border-bottom-width: 2px; border-radius: 4px;
+    padding: 1px 5px; font-size: 11px; font-family: ui-monospace, monospace;
+  }
+
+  /* Quiz */
+  .quiz-panel {
+    max-width: 820px; margin: 0 auto;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow-lg);
+  }
+  .quiz-setup-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px; margin: 16px 0;
+  }
+  .quiz-option {
+    display: block; width: 100%; text-align: left;
+    padding: 11px 14px; margin-bottom: 8px;
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--surface); cursor: pointer; font-size: 14.5px;
+    transition: all .12s;
+  }
+  .quiz-option:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .quiz-option.selected-correct { background: var(--success-bg); border-color: var(--success); font-weight: 700; }
+  .quiz-option.selected-wrong { background: var(--danger-bg); border-color: var(--danger); }
+  .quiz-option.reveal-correct { background: var(--success-bg); border-color: var(--success); }
+  .quiz-prog {
+    height: 8px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin: 10px 0 14px;
+  }
+  .quiz-prog > div { height: 100%; background: var(--accent); transition: width .2s; }
+
+  /* List */
+  .list-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
+  }
+  .list-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 14px; margin-bottom: 8px;
+    box-shadow: var(--shadow);
+  }
+  .list-item-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    cursor: pointer;
+  }
+  .list-q { font-weight: 600; font-size: 14.5px; margin-top: 6px; }
+  .list-a {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--primary-soft); border-left: 3px solid var(--primary);
+    border-radius: 6px; font-size: 13.5px;
+  }
+  .pagination {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 8px; margin-top: 14px;
+  }
+
+  /* Overview */
+  .ov-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px; margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+  .stat-lbl { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+  .section-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .section-card h2 { margin: 0 0 12px; font-size: 16px; color: var(--primary); }
+  .bar-row { margin-bottom: 10px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; gap: 8px; }
+  .bar-track {
+    height: 10px; background: var(--surface-3); border-radius: 999px;
+    overflow: hidden; display: flex;
+  }
+  .bar-known { background: #16a34a; height: 100%; }
+  .bar-review { background: #f59e0b; height: 100%; }
+
+  .checklist-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 10px; border-radius: var(--radius-sm);
+    background: var(--surface-2); margin-bottom: 6px; cursor: pointer;
+    font-size: 13.5px;
+  }
+  .checklist-item.done span { text-decoration: line-through; color: var(--text-muted); }
+
+  .audit-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .audit-table th, .audit-table td {
+    border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;
+  }
+  .audit-table th { background: var(--surface-2); font-weight: 700; }
+
+  .empty-state {
+    text-align: center; padding: 36px 16px; color: var(--text-muted);
+    background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+  }
+  .hidden { display: none !important; }
+
+  /* Print */
+  @media print {
+    .app-header, .tabs-wrap, .filter-card, .list-toolbar, .pagination, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    .container { max-width: 100%; padding: 0; }
+    .list-item { box-shadow: none; break-inside: avoid; border: 1px solid #999; margin-bottom: 6px; }
+    .list-a { display: block !important; background: #f5f5f5; border-left: 3px solid #333; }
+  }
+
+  @media (max-width: 640px) {
+    .fc-question { font-size: 16.5px; }
+    .flashcard { padding: 15px; }
+    .header-inner { padding: 8px 12px; }
+    .brand h1 { font-size: 14.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">CIH</div>
+      <div>
+        <h1>Ôn tập QLCL – ATNB &amp; Phản vệ (CIH)</h1>
+        <small id="headerSub">Đang tải dữ liệu...</small>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="progress-pill" title="Tiến độ toàn bộ bộ câu hỏi">
+        <span id="hdrProgressText">0 / 0 (0%)</span>
+        <div class="progress-bar-mini"><div id="hdrProgressBar"></div></div>
+      </div>
+      <button class="icon-btn" id="btnExportJsonTop" title="Xuất sao lưu JSON">⬇ JSON</button>
+      <button class="icon-btn" id="btnImportJsonTop" title="Nhập khôi phục JSON">⬆ Nhập</button>
+      <button class="icon-btn" id="btnTheme" title="Chuyển chế độ Sáng/Tối">🌙 Tối</button>
+      <input type="file" id="importFileInput" accept=".json,application/json" class="hidden">
+    </div>
+  </div>
+</header>
+
+<nav class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="flashcard">🗂️ Học từng câu (Flashcard)</button>
+    <button class="tab-btn" data-tab="quiz">📝 Trắc nghiệm (Quiz)</button>
+    <button class="tab-btn" data-tab="list">📋 Danh sách &amp; Tra cứu</button>
+    <button class="tab-btn" data-tab="overview">📊 Tổng quan &amp; Lưu ý đối soát</button>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- Filter bar -->
+  <section class="filter-card" id="filterCard">
+    <div class="filter-row">
+      <div class="filter-group">
+        <label class="filter-label" for="selSource">Nguồn tài liệu</label>
+        <select id="selSource"></select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label" for="selCat">Chuyên đề / Nhóm</label>
+        <select id="selCat"></select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label" for="selStatus">Trạng thái ôn tập</label>
+        <select id="selStatus">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="new">Chưa học</option>
+          <option value="review">Cần ôn lại</option>
+          <option value="known">Đã thuộc</option>
+          <option value="starred">Đã gắn sao ★</option>
+        </select>
+      </div>
+      <div class="filter-group wide">
+        <label class="filter-label" for="inpSearch">Tìm kiếm (không dấu)</label>
+        <input type="text" id="inpSearch" placeholder="Gõ từ khóa câu hỏi, đáp án, lựa chọn, mã câu...">
+      </div>
+    </div>
+    <div class="filter-row">
+      <div id="pvLevelWrap" class="chip-bar hidden">
+        <span class="filter-label" style="margin-right:2px">Mức độ Phản vệ:</span>
+        <button class="chip active" data-pvlevel="all">Tất cả</button>
+        <button class="chip" data-pvlevel="CL">Cốt lõi [CL]</button>
+        <button class="chip accent" data-pvlevel="MR">Mở rộng [MR]</button>
+      </div>
+      <label class="toggle-label">
+        <input type="checkbox" id="chkHideDup">
+        Ẩn câu trùng đã gắn cờ (Sổ tay CĐ1 Q58)
+      </label>
+      <label class="toggle-label">
+        <input type="checkbox" id="chkOnlyFlag">
+        Chỉ hiện câu có lưu ý đối chiếu/mâu thuẫn
+      </label>
+      <button class="btn btn-sm" id="btnResetFilters">Xóa lọc</button>
+      <div class="filter-summary">Hiển thị: <strong id="filteredCount">0</strong> / <span id="totalCount">0</span> mục</div>
+    </div>
+  </section>
+
+  <!-- TAB 1: FLASHCARD -->
+  <section id="tab-flashcard"></section>
+
+  <!-- TAB 2: QUIZ -->
+  <section id="tab-quiz" class="hidden"></section>
+
+  <!-- TAB 3: LIST -->
+  <section id="tab-list" class="hidden"></section>
+
+  <!-- TAB 4: OVERVIEW -->
+  <section id="tab-overview" class="hidden"></section>
+</main>
+
+<!-- Data blocks: Raw faithful text parsed into structured array -->
+<script type="text/plain" id="raw-phanve2021">
+### Nhóm 1: Đại cương, dịch tễ, định nghĩa & cơ chế sinh lý bệnh
+1 | [MR] | Ai mô tả thuật ngữ Anaphylaxis (năm nào) và ai nhận giải Nobel (năm nào)? | Charles Richet và Paul Portier (1902); Charles Richet nhận giải Nobel năm 1913.
+2 | [MR] | Tỷ lệ dân số thế giới từng có ít nhất 1 lần phản vệ và tỷ lệ tử vong ước tính? | 1–2% dân số thế giới (Mỹ khoảng 1,6% theo Wood và cs 2013); tỷ lệ tử vong ước tính khoảng 1%.
+3 | [MR] | Tần suất phản vệ hàng năm tại Mỹ, Úc, Anh và Châu Âu theo tài liệu? | Mỹ: 49,8; Úc: 13; Anh: 8,4; Châu Âu: 4–5 /100.000 dân/năm.
+4 | [MR] | Tỷ lệ phản vệ do thuốc và xu hướng nhập viện, tử vong? | 37/100.000 trường hợp dùng thuốc; nhập viện tăng 1,5 lần trong 8 năm; tử vong tăng gấp 3 lần trong thập kỷ qua.
+5 | [CL] | Định nghĩa phản vệ (Anaphylaxis) theo Second Symposium (2006) và Simons (2010)? | Phản ứng dị ứng toàn thân nặng, xuất hiện đột ngột sau tiếp xúc dị nguyên và có nguy cơ gây tử vong.
+6 | [CL] | Phản ứng giả phản vệ (Anaphylactoid) khác phản vệ thực sự như thế nào về cơ chế và xử trí kéo dài/dự phòng? | Không qua trung gian IgE, giải phóng trực tiếp hóa chất trung gian; có khác biệt trong điều trị kéo dài và dự phòng bằng corticoid và kháng histamine. | FLAG: Lỗi OCR slide 3: "Anaphylatoid" (đúng: Anaphylactoid).
+7 | [CL] | Hai đặc trưng lâm sàng/sinh lý bệnh nổi bật của sốc phản vệ và thuốc cấp cứu phòng tử vong? | Giãn mạch máu gây tụt huyết áp và co thắt phế quản gây suy hô hấp; tiêm epinephrine (adrenalin).
+8 | [CL] | Quy luật về tốc độ khởi phát trong dị ứng thuốc qua trung gian IgE? | Khởi phát càng nhanh thì mức độ càng nguy hiểm ("the faster, the more dangerous").
+9 | [MR] | Hai tế bào chính và các hóa chất trung gian giải phóng trong cơ chế phản vệ (sơ đồ slide 5)? | Tế bào Mast và bạch cầu ái kiềm (basophil); giải phóng histamine, SRS-A, leukotrienes, kinins, ECF-A, prostaglandins.
+10 | [CL] | Ba loại hình phản vệ theo diễn tiến thời gian (UpToDate) và tỷ lệ tương ứng? | Một pha (Uniphasic – 80%, thường gặp nhất), hai pha (Biphasic – 20%), kéo dài (Protracted – ít gặp).
+11 | [CL] | Đặc điểm nhận biết phản vệ hai pha (Biphasic anaphylaxis)? | Sau pha đầu có giai đoạn không triệu chứng (>1 giờ), sau đó tái phát triệu chứng mà không cần tiếp xúc lại với dị nguyên.
+12 | [MR] | Thời điểm xuất hiện phản ứng pha sớm và phản ứng pha muộn (LPR) từ tế bào Mast (slide 6)? | Pha sớm khoảng 15 phút; pha muộn (xâm nhập tế bào) khoảng 3–6 giờ.
+13 | [MR] | Bốn loại bạch cầu xâm nhập trong phản ứng pha muộn (LPR) gây tái phát triệu chứng? | Eosinophil, Basophil, Monocyte và Lymphocyte.
+14 | [CL] | Khoảng thời gian xuất hiện pha 2 của phản vệ hai pha theo mô hình cổ điển và bằng chứng mới? | Mô hình cổ điển: 1–8 giờ; bằng chứng mới: 1–72 giờ.
+15 | [MR] | Phản vệ kéo dài (Protracted anaphylaxis) có thể kéo dài bao lâu (Lieberman và cs, 2005)? | Lên tới 32 giờ.
+16 | [CL] | Hiện tượng tăng tính thấm mao mạch trong phản vệ gây thất thoát dịch lòng mạch mức nào? | Mất 35% nước trong lòng mạch trong vòng 10 phút.
+17 | [MR] | Phân loại mức độ nặng theo Ring và Messner (1999)? | Độ I: biểu hiện da (<60 phút); Độ II: hô hấp nhẹ + ảnh hưởng tim mạch (<30 phút); Độ III: nặng nhiều cơ quan (<20 phút, thức ăn <30 phút); Độ IV (slide ghi VI): ngừng tuần hoàn–hô hấp. | FLAG: Lỗi OCR slide 8: "Ring và Messner" (thường là Messmer) và "Độ VI" (đúng: Độ IV). Khác phân độ TT 51/2017.
+18 | [MR] | Tiêu chí phản vệ Grade 1 (Nhẹ) theo Brown (2004)? | Chỉ ở da và mô dưới da: ban đỏ, mày đay, phù quanh mắt, phù mạch (Quincke). | FLAG: Phân độ Brown (3 độ) khác phân độ TT 51/2017 (4 độ).
+19 | [MR] | Tiêu chí phản vệ Grade 2 (Trung bình) theo Brown (2004)? | Có biểu hiện hô hấp, tim mạch hoặc tiêu hóa: khó thở, stridor, khò khè, nôn/buồn nôn, đau bụng, chóng mặt, vã mồ hôi, chít hẹp họng miệng.
+20 | [CL] | Tiêu chí phản vệ Grade 3 (Nặng) theo Brown (2004)? | Tím tái, SpO2 <92%, HATT <90 mmHg (ở người lớn), rối loạn ý thức, ngất, đại tiểu tiện mất tự chủ.
+21 | [MR] | Bốn nhóm cơ chế gây phản vệ được nêu tại slide 9? | Trung gian IgE; bổ thể hoạt hóa phức hợp miễn dịch; giải phóng histamin trực tiếp; không rõ cơ chế.
+22 | [MR] | Ví dụ tác nhân gây phản vệ miễn dịch không qua IgE và nhóm không rõ cơ chế (slide 9)? | Miễn dịch không qua IgE: dextran, tạp chất OSCS trong heparin (hoạt hóa bổ thể C5b6789 qua Ag-IgM/Ag-IgG); Không rõ cơ chế: progesterone, gắng sức, vô căn.
+23 | [MR] | Hai yếu tố vật lý có thể gây phản vệ không qua miễn dịch (sơ đồ slide 9)? | Gắng sức và lạnh.
+### Nhóm 2: Chẩn đoán lâm sàng, đặc điểm nhi khoa & xét nghiệm
+24 | [CL] | Theo tiêu chuẩn WAO (Simons, 2010), cần thỏa mãn tối thiểu bao nhiêu trong 3 bệnh cảnh để chẩn đoán phản vệ? | Chỉ cần 1 trong 3 bệnh cảnh.
+25 | [CL] | Nội dung Bệnh cảnh phản vệ 1 (thường gặp nhất)? | Xuất hiện đột ngột (vài phút–vài giờ) triệu chứng da/niêm mạc kèm ít nhất 1 trong 2: triệu chứng hô hấp HOẶC tụt HA/hậu quả (ngất, đại tiểu tiện không tự chủ...). | FLAG: Slide 10 lỗi gõ: "khò khòe", "stidor" (đúng: khò khè, stridor).
+26 | [CL] | Nội dung Bệnh cảnh phản vệ 2 (ít gặp hơn)? | Xuất hiện đột ngột ≥2 trong 4 nhóm sau tiếp xúc dị nguyên/yếu tố gây PV: (1) da/niêm mạc, (2) hô hấp, (3) tụt HA/hậu quả, (4) tiêu hóa (nôn, đau quặn bụng).
+27 | [CL] | Nội dung Bệnh cảnh phản vệ 3 (ít gặp nhất)? | Tụt huyết áp xuất hiện vài phút đến vài giờ sau phơi nhiễm với dị nguyên mà người bệnh đã từng bị dị ứng.
+28 | [CL] | Ngưỡng xác định hạ huyết áp tâm thu ở người lớn và trẻ em theo từng lứa tuổi (slide 12)? | Người lớn: <90 mmHg hoặc giảm >30% HATT nền; Trẻ em: giảm ≥30% HATT nền, hoặc <70 mmHg (1 tháng–1 tuổi), <[70 + 2×tuổi] mmHg (1–10 tuổi), <90 mmHg (11–17 tuổi).
+29 | [CL] | Điểm khác biệt của phản vệ ở trẻ sơ sinh và trẻ em so với người lớn (chú thích slide 12)? | Suy hô hấp dễ xuất hiện hơn hạ huyết áp/sốc; sốc ban đầu biểu hiện nhịp tim nhanh hơn là hạ huyết áp.
+30 | [MR] | Khoảng nhịp tim bình thường của trẻ 1–2 tuổi, 3 tuổi và >3 tuổi nêu trong slide 12? | 1–2 tuổi: 80–140 lần/phút; 3 tuổi: 80–120 lần/phút; >3 tuổi: 70–115 lần/phút.
+31 | [CL] | Căn cứ chẩn đoán xác định phản vệ (lâm sàng và xét nghiệm)? | Chẩn đoán chủ yếu dựa vào lâm sàng; xét nghiệm hỗ trợ gồm định lượng histamine và tryptase huyết thanh.
+32 | [MR] | Ba nhóm chất trung gian tiết ra từ tế bào Mast hoạt hóa (sơ đồ slide 12)? | Chất trung gian lipid (LTB4, LTC4, PAF, PGD2); chất dự trữ sẵn trong hạt (histamine, proteoglycans, tryptase, chymase, carboxypeptidase A); cytokine (IL-1, IL-3, IL-4, IL-5, IL-6, GM-CSF, INF-γ, TNF-α).
+33 | [MR] | So sánh xu hướng động học giữa Histamine máu, Tryptase máu và Histamine chuyển hóa trong nước tiểu 24h (biểu đồ slide 13)? | Histamine máu đạt đỉnh rất sớm rồi giảm nhanh về nền quanh mốc 60 phút; Tryptase máu đạt đỉnh muộn hơn nhưng duy trì cao kéo dài nhiều giờ (>5 giờ); Histamine chuyển hóa nước tiểu tăng rõ từ sau ~120 phút và giữ mức cao kéo dài.
+### Nhóm 3: Xử trí cấp cứu ban đầu & phác đồ adrenalin – dịch truyền
+34 | [CL] | Bốn nhóm dấu hiệu giúp phát hiện nhanh phản vệ sau tiếp xúc dị nguyên (slide 13)? | Hô hấp (ho, nghẹt thở, thở rít, tím tái), Tim mạch (mạch nhanh nhỏ, HA tụt), Tiêu hóa (đau quặn bụng, nôn mửa, đại tiểu tiện không tự chủ), Ngoài da (mề đay, ban đỏ toàn thân, sưng phù môi mắt).
+35 | [CL] | Bốn việc cần làm ngay ở bước cấp cứu ban đầu sau khi ngừng tiếp xúc dị nguyên (slide 13)? | Tiêm bắp adrenalin ngay; đặt nằm ngửa đầu thấp chân cao; đặt đường truyền TM riêng truyền nhanh NaCl 0,9%; gọi hỗ trợ. | FLAG: Liều/khoảng nhắc khác nhau giữa slide 13 (TE ≤1/3 ống, 5–15p, 500ml), slide 14–16 (theo cân nặng, 3–5p, 10–20ml/kg), slide 18 (0,01mg/kg, 5–15p, 5–10ml/kg), hình slide 19 (bolus 20ml/kg trong 1–2p).
+36 | [CL] | Liều thuốc hỗ trợ Dimedrol, Methylprednisolon và khí dung salbutamol trong phác đồ slide 13? | Dimedrol ống 10 mg TB/TM (NL 2 ống, TE 1 ống, nhắc 4–6 giờ); Methylprednisolon lọ 40 mg TB/TM (NL 2 lọ, TE 1 lọ, nhắc 4–6 giờ); khí dung salbutamol nếu khó thở.
+37 | [CL] | Đường dùng epinephrine (adrenalin) đầu tay (first-line therapy) được các hiệp hội AAAAI, WAO, NIAID/FARE khuyến cáo cho mọi ca phản vệ? | Tiêm bắp (IM).
+38 | [CL] | Mục tiêu huyết động và triệu chứng cần đạt khi sử dụng adrenalin (slide 14)? | Nâng và duy trì HATT người lớn ≥90 mmHg, trẻ em ≥70 mmHg và hết triệu chứng hô hấp (thở rít, khó thở), tiêu hóa (nôn, tiêu chảy).
+39 | [CL] | Liều tiêm bắp adrenalin (ống 1 mg/1 ml) theo cân nặng ở trẻ em và người lớn (slide 14)? | Sơ sinh/<10 kg: 0,2 ml (1/5 ống); ~10 kg: 0,25 ml (1/4 ống); ~20 kg: 0,3 ml (1/3 ống); >30 kg: 0,5 ml (1/2 ống); Người lớn: 0,5–1 ml (1/2–1 ống).
+40 | [CL] | Tần suất theo dõi huyết áp và tiêm nhắc lại adrenalin tiêm bắp trong giai đoạn cấp (slide 15)? | Theo dõi HA 3–5 phút/lần; tiêm nhắc lại 3–5 phút/lần đến khi mạch và HA ổn định.
+41 | [CL] | Chỉ định dùng adrenalin tiêm TM chậm và cách pha dung dịch 1/10.000 (slide 15)? | Chưa có đường truyền TM mà mạch không bắt được, HA không đo được, hô hấp–tiêu hóa nặng lên sau 2–3 lần TB hoặc nguy cơ ngừng tuần hoàn; pha 1 ống 1 mg với 9 ml nước cất (liều bằng 1/10 liều cấp cứu ngừng tuần hoàn).
+42 | [CL] | Liều adrenalin 1/10.000 tiêm TM chậm ở người lớn và quy định cho trẻ em (slide 15)? | Người lớn: 0,5–1 ml (50–100 µg) tiêm trong 1–3 phút, nhắc lại lần 2–3 sau 3 phút nếu chưa lên rồi chuyển ngay TTM liên tục khi có đường truyền; Trẻ em (theo slide 15): không áp dụng tiêm TM chậm. | FLAG: Mâu thuẫn nội bộ: Slide 15 ghi "Trẻ em: Không áp dụng tiêm TM chậm", sơ đồ tiếng Việt slide 19 lại ghi "Trẻ em lớn 0,3 ml, không khuyến cáo cho trẻ dưới 10 kg".
+43 | [CL] | Dung môi pha, liều khởi đầu và tần suất chỉnh liều adrenalin truyền tĩnh mạch liên tục (slide 16)? | Pha với NaCl 0,9%; khởi đầu 0,1 µg/kg/phút; chỉnh liều mỗi 3–5 phút theo đáp ứng. | FLAG: Slide 13 ghi chỉnh liều 5 phút/lần; slide 16 ghi 3–5 phút/lần.
+44 | [CL] | Liều truyền nhanh dung dịch NaCl 0,9% đồng thời với TTM adrenalin ở người lớn và trẻ em (slide 16)? | Người lớn: 1.000–2.000 ml; Trẻ em: 10–20 ml/kg trong 10–20 phút (có thể nhắc lại nếu cần). | FLAG: Slide 13 ghi TE 500 ml; slide 18 ghi 5–10 ml/kg; hình slide 19 ghi bolus 20 ml/kg trong 1–2 phút dưới áp lực.
+45 | [CL] | Tần suất và thời gian theo dõi mạch, huyết áp sau khi huyết áp đã ổn định với TTM adrenalin (slide 16)? | Theo dõi 1 giờ/lần cho đến 24 giờ.
+46 | [CL] | Ngoài bác sĩ, những nhân viên y tế nào được phép tiêm bắp adrenalin khi phát hiện phản vệ (slide 13, 16, 27)? | Y sĩ, điều dưỡng viên, hộ sinh viên, kỹ thuật viên. | FLAG: Lỗi OCR slide 16: "SASCIA", "aderenalin" (đúng: ASCIA, adrenalin).
+47 | [MR] | Tên một số dụng cụ tiêm adrenalin tự động và vị trí tiêm? | EpiPen, Auvi-Q (và AnaPen nêu ở slide 21); ấn tiêm vào đùi.
+48 | [CL] | Các nguyên tắc sơ cứu phản vệ quan trọng theo Mayo Clinic (slide 17)? | Gọi cấp cứu, nằm ngửa, nới quần áo, không cho uống gì; xoay nằm nghiêng nếu nôn/chảy máu miệng; CPR ép tim ~100 lần/phút nếu không thở/cử động; vẫn phải tới BV theo dõi nhiều giờ ngay cả khi đã cải thiện vì có thể tái phát.
+49 | [CL] | Vị trí tiêm bắp chuẩn và liều tối đa một mũi theo phác đồ quốc tế (slide 18)? | Mặt trước-ngoài giữa đùi (mid-anterolateral aspect of the thigh); 0,01 mg/kg (dung dịch 1:1.000), tối đa 0,5 mg (người lớn) hoặc 0,3 mg (trẻ em).
+50 | [CL] | Lưu ý về tư thế để tránh biến cố đột ngột ở bệnh nhân phản vệ (slide 18)? | Không để bệnh nhân đứng hoặc ngồi dậy đột ngột (nếu khó thở/nôn có thể nằm đầu cao nhẹ hoặc tư thế thoải mái).
+51 | [CL] | Cỡ kim luồn tĩnh mạch và lưu lượng oxy khuyến cáo khi cấp cứu phản vệ người lớn (slide 18)? | Kim luồn cỡ lớn 14–16G; oxy lưu lượng cao 6–8 L/phút qua mặt nạ. | FLAG: Slide 18 ghi oxy 6–8 L/phút; Danh mục 2024 Q50 ghi NL 6–10 L/p, TE 2–4 L/p.
+52 | [CL] | Điểm khác biệt cơ bản trong xử trí Độ I, Độ II–III và Độ IV theo sơ đồ slide 19? | Độ I (nhẹ): báo BS, theo dõi sát, corticosteroid và kháng H1; Độ II (nặng) – III (nguy kịch): tiêm bắp adrenalin ngay (chuyển TM nếu kém đáp ứng >2 lần TB); Độ IV: cấp cứu ngừng tuần hoàn.
+53 | [CL] | Nguyên tắc tiếp cận ABCDE khi xử trí phản vệ và thái độ đối với việc chờ chẩn đoán chắc chắn (slide 29)? | Airway – Breathing – Circulation – Disability – Exposure; phải điều trị ngay, không trì hoãn do chưa đủ bệnh sử/tiền sử hoặc chưa chẩn đoán chắc chắn.
+54 | [MR] | Bốn yếu tố chi phối việc xử trí cấp cứu phản vệ (slide 29)? | Hoàn cảnh (trong hay ngoài BV); kỹ năng người cấp cứu; số lượng người và tổ chức cấp cứu; trang thiết bị và thuốc sẵn có.
+### Nhóm 4: Trường hợp đặc biệt & trang thiết bị tối thiểu
+55 | [MR] | Kể tên 9 trường hợp phản vệ đặc biệt được liệt kê tại slide 20? | Phụ nữ có thai; trẻ ≤2 tuổi; người cao tuổi; người đang dùng thuốc chẹn thụ thể beta; có ngừng tuần hoàn; trong gây mê–phẫu thuật; với thuốc cản quang; vô căn; do gắng sức. | FLAG: Slide 20 liệt kê 9 mục nhưng PDF chỉ trình bày chi tiết 5 mục (chưa có phụ nữ có thai, trẻ ≤2 tuổi, người cao tuổi, ngừng tuần hoàn).
+56 | [CL] | Đặc điểm và thuốc bổ sung khi xử trí phản vệ ở người đang dùng thuốc chẹn thụ thể beta (Phụ lục IV)? | Đáp ứng adrenalin thường kém làm tăng nguy cơ tử vong; cần TTM adrenalin/vận mạch khác; giãn phế quản kém đáp ứng cường beta-2 thì thêm ipratropium (0,5 mg khí dung hoặc 2 nhát xịt); xem xét dùng glucagon nếu không đáp ứng adrenalin.
+57 | [CL] | Vì sao phản vệ trong gây mê–gây tê/phẫu thuật khó chẩn đoán và cần dựa vào dấu hiệu nào? | BN bị gây mê/an thần nên không khai được triệu chứng chủ quan và biểu hiện da có thể không xuất hiện; cần chú ý tụt HA, giảm oxy máu, mạch nhanh, biến đổi trên monitor, ran rít mới xuất hiện.
+58 | [CL] | Xét nghiệm cần lấy khi nghi phản vệ trong gây mê, phẫu thuật? | Định lượng tryptase máu tại thời điểm chẩn đoán và mức tryptase nền.
+59 | [CL] | Xử trí cấp cứu nghi ngộ độc thuốc gây tê ưa mỡ (lipophilic) có biểu hiện giống phản vệ (slide 21)? | Kết hợp adrenalin với nhũ dịch lipid 20% (Lipofundin 20% / Intralipid 20%); tổng liều 10 ml/kg (NL bolus 100 ml, TE bolus 2 ml/kg, có thể bolus 2 lần cách vài phút ở ca nguy kịch), sau đó truyền TM 0,2–0,5 ml/kg/phút. | FLAG: Slide 21 ghi NL bolus 100 ml (theo Phụ lục IV TT 51/2017); slide 32 ghi chung bolus 2 ml/kg.
+60 | [MR] | Các yếu tố đồng kích thích thường gặp trong phản vệ do gắng sức và khuyến cáo cho người bệnh? | Thức ăn, NSAID, rượu, phấn hoa; ngừng vận động ngay khi có triệu chứng đầu tiên, mang theo hộp cấp cứu/EpiPen/AnaPen, khám chuyên khoa Dị ứng–miễn dịch lâm sàng.
+61 | [MR] | Chỉ định và phác đồ điều trị dự phòng phản vệ vô căn (slide 22)? | Khi xảy ra >6 lần/năm hoặc >2 lần/2 tháng; Prednisolon 60–100 mg/ngày × 1 tuần → 60 mg cách ngày × 3 tuần → giảm dần trong 2 tháng, kèm kháng H1 (cetirizin/loratadin 10 mg/ngày). | FLAG: Slide 22 đánh trùng mục "II." với slide 21.
+62 | [CL] | Cơ chế chủ yếu của phản vệ với thuốc cản quang và loại thuốc cản quang được khuyến cáo? | Chủ yếu theo cơ chế không dị ứng; khuyến cáo loại áp lực thẩm thấu thấp và không ion hóa.
+63 | [CL] | Danh mục 7 trang thiết bị y tế và thuốc tối thiểu cấp cứu phản vệ tại cơ sở KCB (Phụ lục V mục II, slide 22)? | Oxy; bóng AMBU và mặt nạ NL/trẻ nhỏ; bơm xịt salbutamol; bộ đặt NKQ và/hoặc mở KQ và/hoặc mask thanh quản; nhũ dịch Lipid 20% 100 ml (02 lọ); thuốc chống dị ứng đường uống; dịch truyền NaCl 0,9%. | FLAG: PDF không in thành phần cụ thể hộp thuốc cấp cứu PV (mục I Phụ lục V).
+64 | [CL] | Số lượng và nơi đặt nhũ dịch Lipid 20% theo quy định trang thiết bị tối thiểu? | 02 lọ 100 ml đặt trong tủ thuốc cấp cứu tại nơi sử dụng thuốc gây tê, gây mê.
+### Nhóm 5: Test da & dự phòng phản vệ
+65 | [CL] | Khi nào mới chỉ định thử test da trước khi dùng thuốc, vắc xin, sinh phẩm hoặc dị nguyên? | Chỉ khi người bệnh có tiền sử dị ứng với dị nguyên đó/dị nguyên liên quan, hoặc không có thuốc thay thế.
+66 | [CL] | Cần đợi bao lâu sau khi dị ứng ổn định để đi khám chuyên khoa làm test xác định nguyên nhân phản vệ? | 4 tuần.
+67 | [MR] | Quy tắc đọc kết quả test da dương tính (slide 23 vs Bảng 1.10 slide 24) và chỉ số ưu tiên đọc? | Chỉ dựa vào sẩn (wheal) để tăng độ lặp lại; slide 23 ghi dương tính khi đường kính sẩn ≥3 mm (hoặc ≥3 mm trên chứng âm), Bảng 1.10 slide 24 ghi ≥2 mm so với chứng âm (thường ≥6 mm nếu phù hợp bệnh sử). | FLAG: Khác ngưỡng dương tính giữa slide 23 (≥3 mm) và Bảng 1.10 slide 24 (≥2 mm).
+68 | [MR] | Các điểm thực hành cần nhớ khi làm test lẩy da (skin prick test, Bảng 1.10)? | Không đang dùng kháng histamine (corticoid uống không ức chế đáng kể); có chứng dương (histamine) và chứng âm (dung môi); làm ở mặt gấp cẳng tay/lưng bằng lancet vô khuẩn, không chảy máu; lưu ý da vẽ nổi gây nhiễu; không làm khi chàm nặng. | FLAG: Lỗi chính tả slide 24: "Demographism" (đúng: Dermographism).
+69 | [CL] | Hai nguyên tắc phòng ngừa về đường dùng thuốc và việc thử phản ứng thuốc trước tiêm (slide 24)? | Chỉ tiêm khi không sử dụng được đường dùng khác; không phải thử phản ứng cho tất cả các thuốc (trừ khi có chỉ định của bác sĩ).
+70 | [CL] | Mọi trường hợp phản vệ đều phải báo cáo về cơ quan nào? | Trung tâm Quốc gia về Thông tin Thuốc và Theo dõi ADR.
+71 | [CL] | Tiền sử dị ứng phải được ghi vào đâu và nhân viên y tế phải cấp gì khi xác định được dị nguyên gây phản vệ? | Ghi vào sổ khám bệnh, bệnh án, giấy ra viện, giấy chuyển viện; cấp thẻ theo dõi dị ứng ghi rõ tên thuốc/dị nguyên và nhắc mang theo mỗi khi KCB.
+72 | [MR] | Các phương tiện giao thông công cộng cần trang bị hộp thuốc cấp cứu phản vệ (slide 25, 27)? | Máy bay, tàu thủy, tàu hỏa.
+### Nhóm 6: Quy định pháp lý – Thông tư 51/2017/TT-BYT
+73 | [MR] | Kể tên các điểm mới nổi bật của Thông tư 51/2017/TT-BYT liệt kê tại slide 25? | Dùng "Phản vệ" thay "Sốc phản vệ"; nhiều loại hình PV; phân loại & cơ chế; chẩn đoán dựa vào WAO; tiêm bắp epinephrine; ĐD/y tá/KTV được tiêm bắp; đề cập bút tiêm tự động; thời gian & số lần tiêm bắp; PV trường hợp đặc biệt; thử test da. | FLAG: Slide 25 ghi nhầm "Thông tư 15" thay vì Thông tư 51/2017/TT-BYT.
+74 | [CL] | Cấu trúc Thông tư 51/2017/TT-BYT gồm mấy điều, mấy phụ lục và nội dung chính của các phụ lục? | 09 điều và 10 phụ lục (I: chẩn đoán; II: mức độ; III: xử trí cấp cứu; IV: trường hợp đặc biệt; V: hộp thuốc & TTBYT; VI: khai thác tiền sử; VII: mẫu thẻ dị ứng; VIII: chỉ định test da; IX: QTKT test da; X: sơ đồ chẩn đoán–xử trí).
+75 | [CL] | Theo Điều 6 Thông tư 51/2017/TT-BYT, tiêm bắp adrenalin ngay từ mức độ phản vệ nào? | Từ độ II trở lên.
+76 | [CL] | Theo Khoản 3 Điều 6 TT 51/2017/TT-BYT, người không phải nhân viên y tế có được phép tiêm bắp adrenalin không? | Có, khi người có tiền sử phản vệ mang sẵn adrenalin theo người trong tình huống khẩn cấp không có nhân viên y tế.
+77 | [MR] | Ngày có hiệu lực của TT 51/2017/TT-BYT và văn bản bị thay thế? | Có hiệu lực từ 15/02/2018; thay thế Thông tư 08/1999/TT-BYT ngày 04/5/1999.
+78 | [MR] | Ba trách nhiệm của người đứng đầu/người phụ trách chuyên môn cơ sở KCB theo Điều 9? | Tổ chức thực hiện nghiêm Thông tư; ban hành hướng dẫn, quy chế, quy trình cụ thể tại đơn vị; đào tạo, tập huấn, phổ biến Thông tư cho người hành nghề và NVYT.
+### Nhóm 7: Phân tích ca lâm sàng
+79 | [CL] | [Ca 1] Sản phụ sau mổ tiêm Feldene (NSAID) TM bị phù mi mắt, thở rít, khò khè, nói câu ngắn, mạch 120 nhưng HA 170/90 mmHg — chẩn đoán và thuốc ưu tiên tuyệt đối? | Phản vệ nặng (suy hô hấp/co thắt phế quản cấp); chỉ định tuyệt đối adrenalin ngay.
+80 | [CL] | [Ca 1] Sai sót ban đầu trong ca lâm sàng 1 là gì và vì sao không được trì hoãn? | Chỉ cho Dimedrol TDD và không dùng adrenalin vì ngại HA cao, khiến bệnh nhân tiến triển ngạt thở, tím tái; khi ngạt thở cũng không thể khí dung hiệu quả được.
+81 | [CL] | [Ca 1] Bài học lâm sàng khi huyết áp giảm từ 170/100 → 160/100 → 150/100 mmHg sau TTM adrenalin liên tục? | Giải quyết suy hô hấp/co thắt phế quản làm HA ổn định lại; liều adrenalin phụ thuộc đáp ứng người bệnh (không có công thức cố định); coi cấp cứu PV như cấp cứu ngừng tuần hoàn.
+82 | [CL] | [Ca 2] Bệnh nhân gây tê tại chỗ với lidocain 2% (20 ml pha loãng 80 ml NaCl) đột ngột co giật, tim rời rạc rồi đẳng điện, không đáp ứng CPR + 54 mg adrenalin + sốc điện 2 lần — cần nghĩ đến chẩn đoán gì và thuốc đặc hiệu bổ sung? | Ngộ độc thuốc tê; bổ sung ngay nhũ dịch Lipid 20% (Intralipid/Lipofundin 20%) đường TM.
+83 | [CL] | [Ca 2] Liều Intralipid 20% nêu trong bàn luận ca lâm sàng 2 (slide 32)? | Bolus 2 ml/kg (có thể lặp lại), sau đó truyền TM 0,2–0,5 ml/kg/phút (tổng liều 10 ml/kg). | FLAG: Slide 21 (Phụ lục IV TT 51/2017) ghi NL bolus 100 ml, TE bolus 2 ml/kg; slide 32 ghi chung bolus 2 ml/kg.
+</script>
+
+<script type="text/plain" id="raw-sotay2025">
+### Chuyên đề 1: Bộ Khuyến cáo cải tiến chất lượng của Sở Y tế TP.HCM
+1 | Tính đến 31/8/2025, SYT TP.HCM ban hành bao nhiêu Bộ khuyến cáo về QLCL bệnh viện? | 28 bộ khuyến cáo.
+2 | Bộ khuyến cáo đầu tiên về nội dung gì, năm nào? | An toàn người bệnh (2014).
+3 | Lãnh đạo BV tổ chức giao ban chuyên đề ATNB “......” với từng khoa? | định kỳ và đột xuất.
+4 | Ban ATNB trực thuộc Hội đồng nào? | Hội đồng Quản lý chất lượng.
+5 | Ban ATNB triển khai hoạt động báo cáo sự cố “......” đến tất cả nhân viên? | tự nguyện.
+6 | BV cần xây dựng và triển khai chương trình huấn luyện ATNB cho “......”? | nhân viên mới.
+7 | “Hành xử không buộc tội trong giải quyết sự cố” không đồng nghĩa với điều gì? | Không có biện pháp chế tài với lỗi cá nhân.
+8 | Nội dung triển khai CSKH, quầy thông tin – hướng dẫn tại Khoa Khám bệnh, ứng dụng CNTT góp ý thuộc Bộ khuyến cáo nào? | Tăng cường triển khai các hoạt động làm giảm than phiền, bức xúc và tăng hài lòng NB.
+9 | Nội dung xây dựng cảnh quan môi trường xanh sạch đẹp thuộc Bộ khuyến cáo nào? | Triển khai các dịch vụ tiện ích cho người bệnh.
+10 | Tần suất khảo sát văn hóa ATNB? | Hàng năm.
+11 | Quy trình cấp cứu huy động khẩn cấp nhiều chuyên khoa trong BV? | Báo động đỏ nội viện.
+12 | Quy trình cấp cứu cần phối hợp, hỗ trợ khẩn cấp giữa các BV? | Báo động đỏ liên viện.
+13 | Xây dựng “......” là cơ sở khoa học và pháp lý cho hoạt động chuyên môn và quản lý của ngành? | Hướng dẫn chẩn đoán, điều trị.
+14 | Danh mục Hướng dẫn chẩn đoán, điều trị cần bao phủ bao nhiêu % mô hình bệnh tật (nội và ngoại trú)? | trên 80%.
+15 | Theo Bộ khuyến cáo an ninh trật tự, BV cần ban hành quy trình nào (1 mã khẩn cấp)? | phản ứng nhanh.
+16 | Tổ chức “......” đối với ca chi phí cao, điều trị kéo dài, tử vong, chuyển viện, tái nhập viện? | bình bệnh án, bình đơn thuốc.
+17 | Thuốc và xét nghiệm mới phát sinh phải thông qua Hội đồng nào trước khi Giám đốc ban hành? | Hội đồng Thuốc và Điều trị.
+18 | Theo Khuyến cáo giảm than phiền/tăng hài lòng, cần thành lập Ban nào thuộc HĐ QLCL? | Ban Khảo sát hài lòng người bệnh.
+19 | Đảm bảo mỗi nhân viên được tập huấn và thực hiện quy định ngành về “......”? | giao tiếp, ứng xử.
+20 | Kết quả khảo sát hài lòng NB là cơ sở cho hoạt động nào? | cải tiến chất lượng.
+21 | Nhân viên y tế tham gia trực tiếp cuộc sanh phải tuân thủ kỹ thuật, quy trình nào? | chăm sóc thiết yếu.
+22 | Đối tượng là khách hàng, trung tâm cải tiến của khoa Xét nghiệm? | người bệnh và nhân viên y tế các khoa lâm sàng.
+23 | Trong phẫu thuật tạo hình thẩm mỹ, cần thực hiện nghiêm quy định nào (thông khí, xử lý dụng cụ...)? | kiểm soát nhiễm khuẩn.
+24 | Tại Khoa Cấp cứu cần triển khai quy trình nào để xử trí theo mức ưu tiên/chuyển tuyến kịp thời? | Quy trình tiếp nhận và sàng lọc người bệnh (phân lọc bệnh).
+25 | Tần suất khảo sát trải nghiệm NB nội trú tại các khoa lâm sàng? | ít nhất mỗi 06 tháng.
+26 | Xây dựng văn hóa tự hào đơn vị, kịp thời ghi nhận/vinh danh NVYT thuộc Bộ khuyến cáo nào? | Chăm sóc sức khỏe tâm thần cho nhân viên y tế.
+27 | Chủ đề ưu tiên cho các cuộc thi tay nghề BS/ĐD/KTV? | An toàn người bệnh.
+28 | Hội đồng thẩm định trước khi Giám đốc cho phép BS/ĐD/KTV làm kỹ thuật can thiệp nguy cơ cao? | Hội đồng Khoa học Công nghệ.
+29 | 3 đúng trong phẫu thuật (kiểm tra 1 phút dừng trước rạch da)? | Đúng người bệnh, đúng vị trí phẫu thuật, đúng phương pháp phẫu thuật.
+30 | Quy trình huy động nguồn lực trong BV khi NB nguy kịch cần mổ khẩn? | Quy trình báo động đỏ nội viện.
+31 | Quy trình nhận hỗ trợ kịp thời từ chuyên gia BV tuyến trên khi không đủ khả năng can thiệp? | Quy trình báo động đỏ liên viện.
+32 | Cách triển khai quy trình báo động đỏ nội/liên viện đến toàn bộ khoa, phòng? | phổ biến và tập huấn.
+33 | Khi NB nguy kịch cần truyền máu nhưng BV không sẵn có loại máu đó thì làm gì? | khởi phát báo động đỏ liên viện đến BV Truyền máu – Huyết học để được hỗ trợ khẩn cấp.
+34 | Quy trình kỹ thuật cần tập huấn ít nhất 01 lần/năm cho mọi NVYT và học viên/sinh viên thực tập? | tiêm an toàn.
+35 | Sàng lọc nguy cơ dinh dưỡng cho NB ngoại trú bằng phương pháp nào? | đánh giá chỉ số nhân trắc và các yếu tố nguy cơ khác.
+36 | Sàng lọc, đánh giá dinh dưỡng và chỉ định điều trị dinh dưỡng cho NB nội trú trong bao lâu từ khi nhập viện? | 36 giờ.
+37 | Khu vực chế biến thức ăn tổ chức theo nguyên tắc nào? | một chiều.
+38 | Khảo sát hài lòng NB về dịch vụ tiện ích và cung ứng suất ăn thuộc Bộ khuyến cáo nào? | Nâng cao chất lượng hoạt động dinh dưỡng, tiết chế trong bệnh viện.
+39 | Phát hiện dấu hiệu bất thường của TTBYT thì nhân viên phụ trách cần làm gì? | ngừng sử dụng TTBYT và báo cáo ngay Trưởng khoa/phòng và bộ phận quản lý TTBYT.
+40 | Nguyên lý “Just-In-Time” trong quản lý vật tư, hóa chất? | “đúng sản phẩm – đúng số lượng – đúng nơi – đúng thời điểm cần thiết”.
+41 | Chương trình quản lý sử dụng kháng sinh là trách nhiệm của Giám đốc BV và bộ phận nào? | Ban quản lý sử dụng kháng sinh của bệnh viện.
+42 | Muốn dùng kháng sinh ngoài hướng dẫn hoặc kéo dài hơn quy định phải làm gì? | thông qua hội chẩn và được phê duyệt của Ban quản lý sử dụng kháng sinh.
+43 | Hình thức thông tin thuốc của hoạt động dược lâm sàng? | tư vấn trực tiếp, điện thoại, thư điện tử, trang thông tin điện tử, mạng xã hội...
+44 | Thành phần cần bổ sung khi hội chẩn bệnh phức tạp, phối hợp thuốc, thay thế thuốc? | dược sĩ lâm sàng.
+45 | Khi số dược sĩ lâm sàng hạn chế thì ưu tiên triển khai ở đâu? | các khoa bệnh nặng hoặc khoa có NB dùng cùng lúc nhiều loại thuốc.
+46 | Kế hoạch sử dụng máu và chế phẩm máu hàng năm dựa trên cơ sở nào? | mô hình bệnh tật và nhu cầu sử dụng của bệnh viện.
+47 | MSBOS (Maximum Surgical Blood Ordering Schedules) là gì? | phân nhóm phẫu thuật nguy cơ chảy máu. | FLAG: Lỗi gõ tài liệu gốc: "Odering" (đúng: Ordering).
+48 | Hội đồng chịu trách nhiệm hoàn thiện, ban hành hướng dẫn và quy trình truyền máu? | Hội đồng truyền máu.
+49 | Truyền máu khẩn cấp cho NB hôn mê, không có người nhà thì BS làm gì? | ghi rõ vào hồ sơ bệnh án với sự xác nhận của một NVYT khác.
+50 | Truyền máu khẩn cấp khi thiếu nhóm máu đúng hoặc không kịp làm đủ xét nghiệm vẫn phải đảm bảo nguyên tắc nào? | hoà hợp miễn dịch.
+51 | Lập kế hoạch cải tiến chất lượng truyền máu dựa trên cơ sở nào? | báo cáo phân tích nguy cơ và kết quả hoạt động truyền máu của bệnh viện.
+52 | Các đơn vị phụ trách quản lý danh mục kỹ thuật tại BV? | Phòng KHTH, Phòng Vật tư TTBYT, Khoa Dược, Phòng TCKT, Phòng CNTT.
+53 | Ai chịu trách nhiệm giám sát tuân thủ quy trình kỹ thuật mới/chuyển giao (từ thí điểm đến chính thức)? | Trưởng Khoa Lâm sàng và Cận Lâm sàng.
+54 | Điền từ: Phòng (1) cải tiến chuyên môn kỹ thuật; Phòng (2) cải tiến chăm sóc NB; Phòng (3) cải tiến quản lý chất lượng BV? | (1) Phòng KHTH; (2) Phòng Điều dưỡng; (3) Phòng Quản lý chất lượng.
+55 | Đơn vị thường trực của Hội đồng QLCL bệnh viện? | Phòng Quản lý chất lượng.
+56 | Bộ chỉ số đo lường chất lượng BV gồm những khía cạnh nào? | Năng lực chuyên môn, an toàn người bệnh, hiệu suất, hiệu quả, hướng đến nhân viên, hướng đến người bệnh.
+57 | Cần tăng cường báo cáo tự nguyện đặc biệt đối với loại sự cố nào? | Sự cố gần như sắp xảy ra (Near-miss).
+58 | Cần tăng cường báo cáo tự nguyện đặc biệt đối với loại sự cố nào? | Sự cố gần như sắp xảy ra (Near-miss). | DUP: Trùng nguyên văn câu 57 cùng chuyên đề.
+59 | Phổ biến, triển khai khuyến cáo SYT đến khoa/phòng, đánh giá và sơ kết thuộc Bộ khuyến cáo nào? | Tăng cường hiệu quả hoạt động của Phòng Quản lý chất lượng bệnh viện.
+60 | Điểm khởi đầu cho cải tiến liên tục về BHYT? | Than phiền, bức xúc của người bệnh sử dụng BHYT.
+61 | Đang được tuyến trên chuyển giao kỹ thuật vượt tuyến chi phí lớn (BS tuyến trên làm), BV cần làm gì? | Đề xuất SYT xem xét, phê duyệt, bổ sung danh mục kỹ thuật vượt tuyến để BHXH thanh quyết toán.
+62 | Các loại hình KCB BHYT ban đầu cần đa dạng hóa? | Đăng ký khám theo giờ hẹn trước, khám ngoài giờ, khám ngày nghỉ, khám tại nhà...
+63 | Đơn vị đổi mới sáng tạo (Innovation Hub) trực thuộc đâu? | Một trong các phòng chức năng của bệnh viện.
+64 | Tần suất giao ban chuyên đề TT-GDSK của lãnh đạo BV? | hàng tháng hoặc đột xuất.
+65 | Ai là người phát ngôn chính thức và quy định ủy quyền? | Người đứng đầu đơn vị; ủy quyền bằng văn bản, áp dụng cho từng vụ việc, có thời hạn nhất định.
+66 | Tập huấn sức khỏe tâm thần cho đối tượng nào? | toàn thể nhân viên y tế của đơn vị.
+67 | Kiến thức cơ bản về sức khỏe tâm thần gồm những yếu tố nào? | Nội tại (thể chất, cảm xúc, trí tuệ, niềm tin) và bên ngoài (mối quan hệ xã hội, môi trường sống, công việc, thu nhập).
+68 | Triển khai phòng thư giãn, yoga, dã ngoại, hội thi giải tỏa căng thẳng thuộc Bộ khuyến cáo nào? | Chăm sóc sức khỏe tâm thần cho nhân viên y tế.
+69 | Văn hóa nào cần xây dựng khi xử lý SCYK dựa trên phân tích nguyên nhân gốc rễ? | Không buộc tội.
+70 | Chuyển đổi số hướng đến bệnh viện thông minh có bao nhiêu mục tiêu? | 04 mục tiêu: cải tiến chất lượng phục vụ NB; tạo môi trường làm việc thuận lợi; cải cách hành chính và nâng cao năng lực quản lý; sử dụng và đóng góp nguồn dữ liệu lớn của ngành y tế TP.
+71 | Mô hình thay thế thủ tục hành chính nội bộ (theo dõi văn bản, điều hành tác nghiệp, nhắc việc...)? | Văn phòng số.
+72 | Để lưu trữ bệnh án điện tử/hình ảnh/xét nghiệm thay bản giấy và in phim, BV cần làm gì? | Giám đốc BV có văn bản thông báo Bộ Y tế để đăng tải trên Cổng thông tin điện tử BYT.
+73 | Căn cứ thực tiễn quan trọng cho mọi hoạt động CTCL hướng đến ATNB? | khảo sát thực trạng văn hoá an toàn người bệnh.
+74 | Phổ biến, huấn luyện, lượng giá tuân thủ quy trình kỹ thuật là trách nhiệm của ai? | Trưởng khoa, điều dưỡng trưởng khoa.
+75 | Bộ phận giám sát nguyên tắc không bỏ qua ATNB dù khối lượng việc lớn? | Ban An toàn người bệnh.
+76 | Ai giám sát, kiểm tra bàn giao ca trực và ghi chép HSBA? | Trưởng khoa, phòng KHTH, phòng Điều dưỡng.
+77 | Với quy trình phức tạp cần phối hợp nhiều khoa trong thời gian ngắn cần làm gì? | tổ chức diễn tập tình huống.
+78 | Khi NB diễn biến xấu, tiên lượng nặng, nguy cơ tử vong cần làm gì? | Chủ động cung cấp thông tin cho thân nhân; đảm bảo thông tin thống nhất khi giải thích.
+79 | Thời điểm phù hợp nhất khảo sát trải nghiệm NB nội trú? | lúc người bệnh đã làm xong thủ tục xuất viện.
+80 | Danh mục 28 Bộ khuyến cáo cải tiến chất lượng của SYT (đến 31/8/2025)? | 1. Triển khai hoạt động ATNB; 2. Triển khai hướng dẫn chẩn đoán, điều trị và tăng cường vai trò HĐ Thuốc & Điều trị; 3. Đảm bảo an ninh trật tự; 4. Giảm bức xúc NB khi xảy ra tai biến điều trị; 5. Quản lý kê đơn và tuân thủ Hướng dẫn chẩn đoán, điều trị; 6. Giảm than phiền, bức xúc và tăng hài lòng NB; 7. ATNB trong sản khoa; 8. Đảm bảo chất lượng xét nghiệm; 9. Nâng cao chất lượng quản lý BV về KCB BHYT trong tình hình mới; 10. Xây dựng văn hóa ATNB; 11. ATNB trong phẫu thuật; 12. Dịch vụ tiện ích cho NB và thân nhân; 13. Đảm bảo an toàn cho NVYT; 14. Quy trình Báo động đỏ nội viện và liên viện; 15. Nâng cao chất lượng dinh dưỡng, tiết chế; 16. Quản lý sử dụng kháng sinh hợp lý; 17. An toàn NB và NVYT trong sử dụng TTBYT; 18. Triển khai hiệu quả dược lâm sàng; 19. An toàn truyền máu; 20. Quản lý Danh mục kỹ thuật trên địa bàn TP.HCM; 21. Tăng cường hiệu quả hoạt động phòng QLCL; 22. ATNB trong phẫu thuật tạo hình thẩm mỹ; 23. Nâng cao năng lực cấp cứu; 24. Khảo sát trải nghiệm NB nội trú; 25. Đổi mới sáng tạo nâng cao chất lượng CSSK; 26. Truyền thông GDSK và củng cố công tác phát ngôn; 27. Chăm sóc sức khỏe tâm thần, hạn chế suy kiệt thể chất & tâm thần ở NVYT; 28. Đẩy mạnh chuyển đổi số hướng đến bệnh viện thông minh.
+### Chuyên đề 2: Bộ Tiêu chí, Tiêu chuẩn chất lượng Bệnh viện Việt Nam
+1 | Bộ tiêu chí CLBV Việt Nam (QĐ 6858/2016) là phiên bản thứ mấy? | 2.0.
+2 | Quan điểm chủ đạo của QĐ 6858/QĐ-BYT ngày 18/11/2016? | Lấy người bệnh là trung tâm, nhân viên y tế là then chốt.
+3 | Mỗi tiêu chí được đánh giá thành bao nhiêu mức? | 05 mức.
+4 | Bố cục Bộ tiêu chí CLBV? | Phần, Chương, Tiêu chí, Mức, Tiểu mục.
+5 | Bộ tiêu chí 2016 gồm mấy phần? | 05 phần (A, B, C, D, E).
+6 | Tổng số tiêu chí đang áp dụng? | 83 tiêu chí.
+7 | Phần A nói về gì? | Hướng đến người bệnh.
+8 | Phần B nói về gì? | Phát triển nguồn nhân lực.
+9 | Phần C nói về gì? | Hoạt động chuyên môn.
+10 | Phần D nói về gì? | Cải tiến chất lượng.
+11 | Phần E nói về gì? | Tiêu chí đặc thù chuyên khoa sản nhi.
+12 | Phần nào có nhiều tiêu chí nhất? | Phần C – Hoạt động chuyên môn (36 tiêu chí).
+13 | Hàng năm mỗi Khoa/Phòng phải xây dựng ít nhất bao nhiêu đề án CTCL và bao nhiêu chỉ số chất lượng? | Ít nhất 01 đề án CTCL và 01 chỉ số chất lượng.
+14 | Nhóm tiêu chí nào được nhân đôi điểm? | C3 và C5.
+15 | Biểu đồ thường dùng thể hiện kết quả các phần/chương: | D (Biểu đồ mạng nhện) | OPTS: A. Cột | B. Tròn | C. Đường | D. Mạng nhện
+16 | Tần suất tự kiểm tra đánh giá CLBV tối thiểu/năm: | B (02 lần/năm: 6 tháng đầu năm và cuối năm) | OPTS: A. 1 lần | B. 2 lần | C. 3 lần | D. 4 lần
+17 | Khoảng thời gian số liệu kiểm tra: | A (1/1–31/12 cùng năm) | OPTS: A. 1/1–31/12 cùng năm | B. 1/6 năm trước–30/6 | C. 1/10–30/9 | D. 1/12–30/11
+18 | CIH đang áp dụng bao nhiêu tiêu chí? | 82/83 tiêu chí (không áp dụng A4.4 – xã hội hóa).
+19 | Thành viên Mạng lưới QLCL cần đào tạo cấp chứng chỉ thuộc nhóm tiêu chí nào: | D | OPTS: A. Nhóm A | B. Nhóm B | C. Nhóm C | D. Nhóm D
+20 | Tiêu chí đánh giá chính xác thực trạng chất lượng bệnh viện? | D3.1.
+21 | Thông tư quy định Bộ tiêu chuẩn CLBV cơ bản? | Thông tư 35/2024/TT-BYT.
+22 | Bộ tiêu chuẩn cơ bản có bao nhiêu nhóm nội dung chính? | 05 nhóm (cơ sở vật chất, quy mô và cơ cấu tổ chức, nhân sự, thiết bị y tế, chuyên môn).
+23 | Tần suất đánh giá Bộ tiêu chuẩn cơ bản? | hàng năm.
+24 | Xếp loại theo Bộ tiêu chuẩn cơ bản? | 2 mức (Đạt / Không đạt tiêu chuẩn chất lượng cơ bản).
+25 | Điều kiện “Đạt” theo TT 35/2024/TT-BYT? | Toàn bộ các tiêu chuẩn đều “Có” trong cột “Kết quả đánh giá”.
+### Chuyên đề 3: Bộ Tiêu chuẩn chất lượng Quốc tế Hoa Kỳ (AACI), Quản lý rủi ro & Quyền NB
+1 | AACI viết đầy đủ là gì? | American Accreditation Commission International.
+2 | Phiên bản AACI đang áp dụng? | 6.0.
+3 | Cấu trúc AACI gồm bao nhiêu phần, chương, tiêu chí? | 03 phần, 30 chương (tiêu chuẩn), 141 tiêu chí.
+4 | Hiệu lực chứng nhận AACI? | 03 năm.
+5 | Có bao nhiêu loại sự không phù hợp (NC)? | 03 loại: Critical (nghiêm trọng), Major (nặng), Minor (nhẹ).
+6 | Kể tên 03 phần (module) của AACI? | Module 1: Quản trị hệ thống (10 TC – 49 tiêu chí); Module 2: Hướng đến người bệnh (16 TC – 74 tiêu chí); Module 3: Dịch vụ phụ trợ (04 TC – 18 tiêu chí).
+7 | CIH áp dụng bao nhiêu chương AACI? | 27/30 chương (không áp dụng: Ch.19 Tâm thần và Hành vi; Ch.25 Giải phẫu bệnh; Ch.26 Mô và ghép tạng).
+8 | Phần nào có nhiều tiêu chuẩn nhất? | Module 2 – Hướng đến người bệnh (16 chương).
+9 | Chương nào có nhiều tiêu chí nhất? | Chương 11: Quyền người bệnh (Patient's Right).
+10 | Mục tiêu ATNB 2023–2025 của AACI gồm bao nhiêu nội dung? | 07 nội dung: nhận thức/ngăn ngừa kiệt sức nhân sự; văn hóa vệ sinh tay; giám sát phản ứng không mong muốn do vắc xin cho NV; giám sát tiệt/khử khuẩn, bảo quản và phân phát nội soi và thiết bị tái sử dụng (RMD); xác định vị trí phẫu thuật trước mổ; thực hiện bảng kiểm trước mổ WHO; đảm bảo HSBA đầy đủ và kịp thời.
+11 | Kế hoạch triển khai đạt AACI tại CIH gồm mấy giai đoạn? | 04 giai đoạn: (1) Kiện toàn hệ thống; (2) Rà soát, hiệu chỉnh, bổ sung chính sách/quy trình; (3) Triển khai thực tế; (4) Triển khai đánh giá.
+12 | Tỷ lệ % CIH đạt chứng nhận AACI? | 93,14%.
+13 | CAP viết đầy đủ là gì? | Corrective Action Plan (CAP).
+14 | HAZMAT là gì? | Vật liệu nguy hại (Hazardous Materials).
+15 | Quyền người bệnh thuộc chương nào? | Chương 11 – Module 2.
+16 | Tiêu chí “Phiếu chấp thuận / Consent form” thuộc chương nào? | Chương 11 – Quyền người bệnh.
+17 | Tiêu chí “Truy xuất nguồn gốc / Traceability” thuộc chương nào? | Chương 6 – Hệ thống an toàn người bệnh.
+18 | Yêu cầu về kế hoạch chăm sóc điều dưỡng theo AACI? | Bắt đầu khi nhập viện; cập nhật khi có thông tin chẩn đoán liên quan; lồng ghép giáo dục chăm sóc lấy NB làm trung tâm; là một phần trong HSBA.
+19 | Báo cáo tiền thẩm định ngày 02–04/10/2023 phát hiện bao nhiêu NC tại CIH? | 10 điểm không phù hợp nhẹ (minor NC).
+20 | Nội dung tối thiểu đào tạo định hướng nhân viên mới theo AACI? | Quyền & nghĩa vụ NB; an toàn môi trường làm việc; quy trình khẩn cấp; KSNK (vệ sinh tay, PPE); sơ đồ tổ chức; sứ mệnh–tầm nhìn–giá trị cốt lõi; chính sách xây dựng & quản lý tài liệu; báo cáo phòng ngừa SCYK; ATNB; an toàn vận hành trang thiết bị.
+21 | Tần suất đánh giá thường quy AACI? | Hàng năm và tái đánh giá chứng nhận sau 3 năm.
+22 | Số bước quản lý nguy cơ (PHW-QM-011)? | 03 bước: Nhận diện rủi ro; Phân tích và đánh giá rủi ro; Kiểm soát nguy cơ.
+23 | Công thức tính điểm nguy cơ? | Điểm nguy cơ = Tần suất xuất hiện × Mức độ tác động.
+24 | Bảng xếp hạng rủi ro (PHW-QM-011)? | 1–3: Thấp (Low – Xanh lá); 4–6: Trung bình (Moderate – Vàng); 8–12: Cao (High – Cam); 15–25: Cực kỳ cao (Extreme – Đỏ).
+25 | Số nhóm biện pháp can thiệp nguy cơ? | 04 nhóm: Né tránh (Avoid – phòng ngừa bậc 0); Chấp nhận (Accept – bậc 1); Giảm thiểu tác hại (Reduce – bậc 2); Chuyển giao đối tượng phụ trách (Transfer).
+26 | Tần suất lãnh đạo khoa/phòng rà soát toàn bộ quản lý rủi ro đơn vị? | 01 năm/01 lần.
+27 | Có bao nhiêu phương pháp quản lý rủi ro? | 02 phương pháp (chủ động và bị động).
+28 | Phương pháp kết hợp đánh giá quá khứ, hiện tại và tương lai để phòng tránh? | Quản lý rủi ro chủ động.
+29 | Mã hiệu chính sách quyền và nghĩa vụ NB & thân nhân? | PHW-CP-005 (version 2, hiệu lực 01/8/2023).
+30 | Định nghĩa “Người bệnh” theo Luật KCB? | Người sử dụng dịch vụ khám bệnh, chữa bệnh.
+31 | Định nghĩa “Thân nhân người bệnh”? | Vợ/chồng, cha mẹ đẻ/nuôi/vợ/chồng, con đẻ/nuôi/dâu/rể hoặc thành viên gia đình khác theo Luật Hôn nhân & gia đình; người đại diện NB; người trực tiếp chăm sóc NB tại cơ sở KCB không phải người hành nghề.
+32 | Định nghĩa “Người đại diện của người bệnh”? | Người thay thế NB thực hiện quyền và nghĩa vụ theo Luật KCB trong phạm vi đại diện.
+33 | Định nghĩa “Người bệnh không có thân nhân”? | a) Cấp cứu không giấy tờ, không thân nhân, không thông tin liên lạc; b) Khó khăn/không nhận thức, làm chủ hành vi và không giấy tờ, thân nhân, liên lạc; c) Đã xác định danh tính nhưng không thể/khó khăn nhận thức, làm chủ hành vi, không thân nhân/liên lạc; d) Trẻ dưới 06 tháng tuổi bị bỏ rơi tại cơ sở KCB.
+34 | Định nghĩa “Tình trạng cấp cứu”? | Tình trạng sức khỏe hoặc hành vi đột ngột mà nếu không theo dõi, can thiệp kịp thời có thể gây suy giảm chức năng cơ thể, tổn thương nghiêm trọng lâu dài, tử vong hoặc đe dọa nghiêm trọng sức khỏe/tính mạng người khác.
+35 | Trách nhiệm của nhân viên BV theo chính sách quyền và nghĩa vụ NB? | 04 trách nhiệm: biết rõ; có khả năng thông báo; chủ động giải thích bất cứ khi nào cần; thấu hiểu vai trò bảo vệ quyền NB và thân nhân.
+36 | Quyền của NB trong chính sách? | 05 quyền: được KCB; tôn trọng danh dự, bảo vệ sức khỏe và bí mật riêng tư; được lựa chọn trong KCB; được cung cấp thông tin HSBA và chi phí; được từ chối KCB và rời khỏi cơ sở KCB.
+37 | Nghĩa vụ của NB trong chính sách? | 03 nghĩa vụ: tôn trọng người hành nghề và nhân viên; chấp hành quy định KCB; chi trả chi phí KCB.
+38 | Ý nghĩa sự tham gia của NB và gia đình vào chăm sóc sức khỏe? | Nguyên tắc cơ bản trong WHA72.6 và Kế hoạch Hành động ATNB toàn cầu 2021–2030; chiến lược quan trọng nâng cao an toàn; góc nhìn trải nghiệm trực tiếp vô giá; nghiên cứu cho thấy có thể giảm gánh nặng tổn hại tới 15%, cứu sống vô số người và tiết kiệm hàng tỷ USD/năm.
+39 | 04 mục tiêu chính của Ngày ATNB Thế giới 2023? | Nâng cao nhận thức toàn cầu về sự tham gia tích cực của NB/gia đình/người chăm sóc; gắn kết nhà hoạch định, lãnh đạo, NVYT, tổ chức xã hội và các bên liên quan; trao quyền cho NB và gia đình; ủng hộ hành động khẩn cấp phù hợp Kế hoạch 2021–2030 của WHO.
+### Chuyên đề 4: Kiến thức chung về Quản lý chất lượng bệnh viện
+1 | Theo Gary Kaplan (2018), chất lượng là: | B | OPTS: A. Sự tuân thủ | B. Cải tiến liên tục và có hệ thống | C. Việc của lãnh đạo | D. Tất cả
+2 | Điểm chất lượng BV năm 2024 của CIH do SYT đánh giá? | 4.38. | FLAG: Mốc thời gian: 2023 = 4.33/5; tự chấm 2024 = 4.44/5; SYT đánh giá 2024 = 4.38.
+3 | CIH tiếp nhận đăng ký KCB BHYT ban đầu từ năm nào? | 2016.
+4 | Website bệnh viện? | www.cih.com.vn.
+5 | Xếp hạng cấp chuyên môn kỹ thuật của CIH? | cấp cơ bản.
+6 | Phân hạng bệnh viện của Bộ Y tế đối với CIH? | Hạng 3.
+7 | Ngày kỷ niệm thành lập CIH? | 05/01/2014.
+8 | Email Phòng QLCL CIH? | Qualitymanagement@cih.com.vn.
+9 | Slogan của CIH? | Putting Patient First (Sẵn sàng vì người bệnh).
+10 | Bảng thông tin dán thông tin chất lượng, ATNB và GDSK tại các khoa/phòng? | Bản thông tin chất lượng và Truyền thông giáo dục sức khoẻ.
+11 | Cách tra cứu thông tin QLCL–ATNB tại CIH? | Bảng thông tin chất lượng khoa/phòng; Intranet (mục QLCL); liên hệ trực tiếp Phòng QLCL.
+12 | 05 mục tiêu QLCL của ngành y tế TP.HCM? | An toàn hơn, Hiệu quả hơn, Chi phí điều trị hợp lý hơn, Nhanh hơn, Hài lòng hơn.
+13 | Giải thưởng chất lượng KCB ngành y tế TP.HCM tổ chức lần đầu năm nào? | 2016.
+14 | Sáng kiến đạt Giải Nhất lần thứ nhất? | Báo động đỏ.
+15 | Chu kỳ tổ chức giải thưởng chất lượng KCB TP.HCM? | 03 năm.
+16 | Giải thưởng do VOH phối hợp SYT TP.HCM tri ân thầy thuốc? | “Giải thưởng thành tựu y khoa Việt Nam”.
+17 | Sân chơi đào tạo liên tục của điều dưỡng trưởng/quy hoạch do SYT tổ chức? | Hội thi Điều dưỡng trưởng giỏi.
+18 | Thông tư quy định hoạt động điều dưỡng trong BV? | Thông tư 31/2021/TT-BYT.
+19 | Điền từ: “......” là văn bản do cơ quan thẩm quyền VN cấp cho người đủ điều kiện hành nghề KCB? | Giấy phép hành nghề khám bệnh, chữa bệnh.
+20 | Theo Luật KCB, có bao nhiêu nguyên tắc trong KCB? | 06 nguyên tắc.
+21 | Tập hợp dữ liệu cá nhân, khám, cận lâm sàng, TDCN, chẩn đoán, điều trị, chăm sóc? | Hồ sơ bệnh án.
+22 | Thời hạn chuyển HSBA về Phòng KHTH sau khi NB ra viện? | 24 giờ.
+23 | Thời hạn lưu trữ HSBA nội/ngoại trú (bình thường)? | ít nhất 10 năm.
+24 | Thành phần trực KCB gồm? | trực lãnh đạo; trực lâm sàng; trực cận lâm sàng; trực hậu cần, quản trị.
+25 | Hệ thống tổ chức QLCL bệnh viện gồm? | Hội đồng QLCL; Phòng QLCL; Nhân viên chuyên trách QLCL; Mạng lưới QLCL.
+26 | Ý nghĩa đường dây nóng? | 1. Tiếp nhận khen ngợi; 2. Tiếp nhận, giải quyết, phản hồi phàn nàn/thắc mắc của NB.
+27 | Đường dây nóng Bộ Y tế? | 1900.9095.
+28 | Đường dây nóng CIH? | 028.6283 1111.
+29 | Hình thức tiếp nhận ý kiến khách hàng tại BV? | 1. Trực tiếp tại Tổ CSKH; 2. Thùng thư góp ý (phiếu góp ý); 3. Qua điện thoại (tổng đài, Hotline).
+30 | Thông tư 19 hướng dẫn QLCL KCB ban hành năm nào? | 2013.
+31 | Thông tư 19 có bao nhiêu nguyên tắc tổ chức thực hiện QLCL? | 04 nguyên tắc.
+32 | Tỷ lệ khoa/phòng phải cử ít nhất 1 nhân viên kiêm nhiệm tham gia mạng lưới QLCL? | 100% các Khoa/Phòng.
+33 | 07 nội dung chủ yếu bảo đảm ATNB và NVYT theo Thông tư 19? | 1. Xác định chính xác NB; 2. An toàn phẫu thuật, thủ thuật; 3. An toàn sử dụng thuốc; 4. Phòng và KSNK; 5. Phòng sai sót trao đổi thông tin giữa NVYT; 6. Phòng ngừa té ngã; 7. An toàn sử dụng TTBYT.
+34 | Các hoạt động khảo sát lấy ý kiến NB BV đang triển khai? | Hài lòng NB ngoại trú; hài lòng NB nội trú; trải nghiệm NB nội trú; hài lòng về cung cấp giấy tờ, thủ tục hành chính.
+35 | Tần suất khảo sát hài lòng NB? | Hàng quý (03 tháng/lần).
+36 | Tần suất khảo sát hài lòng NVYT? | Ít nhất 01 lần/năm.
+37 | Tần suất Bản tin QLCL BV: | C (Hàng quý) | OPTS: A. Tuần | B. Tháng | C. Quý | D. 6 tháng
+38 | Kể tên 5S theo trình tự? | Sàng lọc, sắp xếp, sạch sẽ, săn sóc, sẵn sàng. | FLAG: Lỗi gõ tài liệu gốc: in "55" thay cho "5S".
+39 | Mục đích thực hiện 5S? | Đảm bảo an toàn; môi trường làm việc hiệu suất cao, chuyên nghiệp; giảm thiểu lãng phí.
+40 | 5S là: | D | OPTS: A. SL–SS–SX–SSóc–SSàng | B. SL–SX–SS–SSóc–SSàng | C. SL–SX–SS–Chuẩn hóa–Duy trì | D. A sai, B và C đúng
+41 | Khía cạnh tác động của 5S, ngoại trừ: | C | OPTS: A. Phòng, kho | B. Xe thuốc, xe tiêm, hồ sơ | C. Chi phí thực hiện | D. Thái độ, thói quen NV | FLAG: Lỗi gõ tài liệu gốc: in "55" thay cho "5S".
+42 | Nguyên tắc 5S: | A | OPTS: A. Dễ thấy–Dễ tìm–Dễ lấy | B. Dễ thấy–Dễ tìm–Dễ hoàn trả | C. Dễ dọn–Dễ sắp xếp–Dễ lau chùi | D. Dễ thấy–Dễ dọn–Dễ sắp xếp
+43 | Bộ tiêu chí cơ sở y tế xanh–sạch–đẹp (QĐ 5959/QĐ-BYT ngày 31/12/2021) gồm mấy tiêu chí? | 32 tiêu chí.
+44 | Gồm bao nhiêu phần? | 03 phần (A–Xanh, B–Sạch, C–Đẹp).
+45 | Xếp loại xanh–sạch–đẹp có mấy mức? | 05 mức (xuất sắc, tốt, khá, trung bình, kém [gốc: kèm]). | FLAG: Lỗi gõ tài liệu gốc: in "kèm" thay cho "kém".
+46 | Điểm khảo sát văn hóa ATNB năm 2025 của CIH? | 3.88/5. | FLAG: Mốc thời gian: 2023 = 3.97/5; 2024 = 4.08/5; 2025 = 3.88/5.
+47 | Năm 2025 CIH triển khai mấy dự án CTCL toàn viện? | 06 dự án.
+48 | Yếu tố chính nhận diện thương hiệu BV? | Logo.
+49 | Để nâng cao năng lực chuyên môn đơn vị lâm sàng, khoa cần? | Thống kê danh mục bệnh thường gặp; giám sát quy trình kỹ thuật thường quy; giám sát tuân thủ phác đồ điều trị.
+50 | Công cụ mô tả chu trình quản lý CTCL: | B | OPTS: A. KANBAN | B. PDCA/PDSA | C. SIGMA | D. PARETO
+51 | Ý nghĩa PDCA/PDSA? | P: Plan (lập kế hoạch); D: Do (thực hiện); C: Check (kiểm tra, đánh giá) / S: Study (đánh giá & học hỏi); A: Act (cải tiến).
+52 | Khái niệm chất lượng trong QLCL BV: | C | OPTS: A. Hài lòng NB/thân nhân | B. Hài lòng quản lý/NV | C. Hài lòng mọi đối tượng phục vụ trong BV | D. Hài lòng cán bộ y tế
+53 | Đặc trưng cơ bản của QLCL BV: | D | OPTS: A. Tham gia của mọi người | B. Dựa trên sự kiện thực tế và thống kê đo lường được | C. Cam kết lãnh đạo & đánh giá nội bộ | D. A, B, C đúng
+54 | Nhận thức về sự lãng phí: | D | OPTS: A. Biết gì tăng/không tăng giá trị | B. Vật liệu/quy trình/tính năng không tăng giá trị nên loại bỏ | C. Giảm thời gian và khoảng cách đi lại | D. A, B, C đúng
+55 | Quan điểm sai lầm về chất lượng: | D | OPTS: A. Thứ xa xỉ | B. Rất tốn kém | C. Vô hình | D. Tất cả đúng
+56 | Nguyên tắc thực hiện QLCL: | D | OPTS: A. Thỏa mãn đối tượng phục vụ | B. Dựa trên số liệu thực tế | C. Tôn trọng mọi người | D. Tất cả đúng
+57 | Mục đích chính QLCL: | D | OPTS: A. ATNB | B. An toàn NVYT | C. Hài lòng KH ngoài và trong | D. Tất cả đúng
+58 | Lý do phải CTCL: | D | OPTS: A. Tiết kiệm chi phí | B. Hài lòng chuyên môn | C. Gia tăng cạnh tranh | D. Tất cả đúng
+59 | Quan điểm sai lầm về chất lượng, NGOẠI TRỪ: | A | OPTS: A. Chất lượng là công việc tập thể | B. Sai sót do lỗi cá nhân | C. Vô hình | D. Tốn kém
+60 | QLCL là hoạt động của: | D | OPTS: A. BGĐ | B. HĐ QLCL | C. Phòng QLCL | D. Tất cả nhân viên BV
+61 | 03 cột trụ QLCL, ngoại trừ: | C | OPTS: A. Đảm bảo CL | B. Kiểm soát CL | C. Chỉ số CL | D. Cải tiến CL
+62 | “Hoạt động có kế hoạch và hệ thống được chứng minh đủ thỏa mãn yêu cầu người tiêu dùng”: | A | OPTS: A. Đảm bảo CL | B. Kiểm soát CL | C. Chỉ số CL | D. Cải tiến CL
+63 | “Theo dõi, thu thập, phát hiện, đánh giá tình hình thực hiện mục tiêu kế hoạch chất lượng”: | B | OPTS: A. Quản trị CL | B. Kiểm soát CL | C. Cải tiến CL | D. Đảm bảo CL
+64 | “Tác động toàn đơn vị tăng hiệu quả và hiệu suất mọi quá trình”: | D | OPTS: A. Đảm bảo CL | B. Kiểm soát CL | C. Chỉ số CL | D. Cải tiến CL
+65 | Xây dựng chỉ số chất lượng thuộc cột trụ nào: | B | OPTS: A. Đảm bảo CL | B. Kiểm soát CL | C. Cải tiến CL | D. Nâng cao CL
+66 | Lợi ích xây dựng chỉ số CL: | D | OPTS: A. Kiểm soát thay đổi | B. Phân tích nguyên nhân | C. Biết xu hướng/dự báo | D. Tất cả đúng
+67 | QĐ 7051/QĐ-BYT (29/11/2016): | C | OPTS: A. 14 chỉ số, khuyến khích | B. 14, bắt buộc | C. 16 chỉ số, khuyến khích | D. 16, bắt buộc
+68 | Nhóm chỉ số dùng đo lường: | E | OPTS: A. Quá trình | B. Đầu ra | C. Hiệu quả | D. Kết quả | E. Tất cả đúng
+69 | Số mẫu xây dựng chỉ số CL: | D | OPTS: A. Đủ số lượng | B. Rõ tiêu chuẩn chọn/loại | C. Đúng thời điểm/đối tượng | D. Tất cả đúng
+70 | Ý KHÔNG ĐÚNG về xây dựng và triển khai chỉ số CL: | B (theo tài liệu gốc) | OPTS: A. Thảo luận ban đầu với đơn vị | B. Xác định mục tiêu cần đạt trong giai đoạn đầu là cần thiết | C. Khi thu thập đều đặn qua các năm, đơn vị được hiệu chỉnh mục tiêu | D. Báo cáo công khai | FLAG: Đáp án in trong Sổ tay 2025 chọn B – cần đối chiếu lại chuyên môn/nội bộ.
+71 | Bước KHÔNG thuộc quy trình xây dựng/triển khai chỉ số: | C | OPTS: A. Xây bảng mô tả | B. Trình HĐ QLCL thẩm định | C. Hỏi ý kiến chuyên gia BV khác | D. Triển khai thu thập
+72 | Lợi ích kiểm soát chất lượng (QC): | B | OPTS: A. Hoạt động kế hoạch thỏa mãn KH | B. Tìm sai sót và nguyên nhân gây sai sót | C. Liên tục cải tiến bền vững | D. Tăng hiệu suất toàn đơn vị
+73 | Lợi ích cải tiến chất lượng (QI): | D | OPTS: A. Cố gắng có kết quả tốt hơn | B. Cải tiến bền vững | C. Tăng hiệu suất/hiệu quả toàn đơn vị | D. A, B, C đúng
+74 | Phương pháp khoa học xác định vấn đề ưu tiên CTCL? | BPRS (Basic Priority Rating System).
+75 | AACI xuất xứ từ quốc gia nào? | Mỹ.
+76 | JCI xuất xứ từ đâu: | B (Mỹ) | OPTS: A. Anh | B. Mỹ | C. Úc | D. Pháp
+77 | Tương đồng giữa Bộ tiêu chí VN và JCI (theo Cục QLKCB): | C | OPTS: A. 60% | B. 70% | C. 80% | D. 90%
+78 | Ngày Đo lường thế giới? | 20/5.
+79 | Ngày quốc tế sẵn sàng phòng chống dịch bệnh? | 27/12 hàng năm.
+80 | Quốc gia đề xuất sáng kiến Ngày 27/12? | Việt Nam.
+81 | KH hài lòng khi: | B | OPTS: A. Phát triển chuyên môn | B. Nhu cầu và mong đợi được đáp ứng | C. Tăng giao tiếp | D. Giảm chi phí
+82 | Ý nghĩa KH với BV: | D | OPTS: A. Kênh truyền thông miễn phí | B. Tăng thu nhập | C. Tăng uy tín | D. Tất cả đúng
+83 | Nội dung cần tránh khảo sát để giảm sai lệch chung: | C | OPTS: A. Thái độ giao tiếp | B. Thời gian chờ | C. Chi phí điều trị, giá dịch vụ | D. Vệ sinh môi trường
+84 | Cách xác định hài lòng KH: | D | OPTS: A. Khảo sát | B. Trở lại | C. Giới thiệu NB mới | D. Tất cả đúng
+85 | Theo IOM (2001), khía cạnh là nền tảng của chất lượng: | D | OPTS: A. Hiệu quả | B. Công bằng | C. Lấy NB làm trung tâm | D. An toàn
+86 | Trong Flow Chart, ký hiệu hình thoi thể hiện: | C | OPTS: A. Bắt đầu | B. Đánh giá | C. Quyết định thực hiện | D. Bước quy trình
+87 | KANBAN là công cụ gì? | Công cụ quản lý trực quan công việc.
+88 | KANBAN xuất xứ từ: | C | OPTS: A. Hyundai | B. Mercedes | C. Toyota – Nhật Bản | D. Chevrolet
+89 | Ba nội dung cơ bản của bảng KANBAN, ngoại trừ: | D | OPTS: A. Cần làm | B. Đang thực hiện | C. Đã hoàn thành | D. Chậm tiến độ
+90 | Công cụ phát minh năm 1910 thể hiện tiến độ dự án: | A | OPTS: A. Giản đồ GANTT | B. PARETO | C. CONTROL CHART | D. LEAN
+91 | Ý đúng về giản đồ Gantt: | D | OPTS: A. Theo dõi thời gian | B. Dự trù chính xác thời gian | C. Giúp quản trị/NV theo dõi tiến độ | D. Tất cả đúng
+92 | Ý KHÔNG ĐÚNG về giản đồ Gantt: | B | OPTS: A. Theo dõi thời gian | B. Xác định thời gian phát sinh/trễ hạn từng hoạt động | C. Dự trù chính xác thời gian | D. Giúp theo dõi tiến độ
+93 | Ý đúng về biểu đồ xương cá: | D | OPTS: A. Phân tích nguyên nhân gốc rễ | B. Còn gọi Ishikawa | C. Thể hiện quan hệ kết quả–nguyên nhân | D. Tất cả đúng
+94 | Ý KHÔNG ĐÚNG về biểu đồ Ishikawa: | B | OPTS: A. Bức tranh toàn cảnh nguyên nhân | B. Nhà quản trị ưu tiên chọn yếu tố không có khả năng can thiệp | C. Hỗ trợ tìm gốc rễ | D. Nâng cao làm việc nhóm
+95 | Ý đúng về 5WHYs, ngoại trừ: | A | OPTS: A. Đặt đúng 5 câu hỏi WHY | B. Đặt câu hỏi Tại sao? | C. Bổ trợ cây xương cá | D. Đầu tiên ở Toyota
+96 | Không đủ nguồn lực giải quyết mọi nguyên nhân thì dùng công cụ nào chọn nguyên nhân chính: | C | OPTS: A. PDCA | B. 5WHYS | C. PARETO | D. 5S
+97 | Quy luật 80:20 là nguồn gốc của: | D | OPTS: A. KANBAN | B. PDSA | C. SIGMA | D. PARETO
+98 | FMEA là công cụ: | B | OPTS: A. Tìm nguyên nhân gốc rễ | B. Đánh giá toàn diện vấn đề lỗi mắc phải khi thực hiện 1 quy trình | C. Xác định nhóm nguyên nhân chính | D. Tất cả sai
+99 | Trong biểu đồ kiểm soát, “vùng cảnh báo”: | C | OPTS: A. Gần đường giới hạn trên/dưới nhất | B. Giữa đường TB và vùng ổn định | C. Giữa “vùng ổn định” và “vùng kiểm soát” | D. Ngoài đường giới hạn
+100 | SWOT là gì? | Điểm mạnh (Strength), Điểm yếu (Weakness), Cơ hội (Opportunity), Thách thức (Threat).
+101 | NCKH trong BV gồm: | D | OPTS: A. Đề tài | B. Hội thảo | C. Hội nghị | D. A, B, C đúng
+102 | Phát biểu SAI về NCKH: | C | OPTS: A. Chưa kết thúc tới khi xuất bản | B. Đảm bảo quyền lợi BN và BV | C. Tiến hành dù đối tượng không biết họ đang tham gia | D. Tuân thủ đạo đức
+### Chuyên đề 5: Cấp cứu, Báo động đỏ và các mã khẩn
+1 | Phát hiện NB bất tỉnh, việc đầu tiên: | C | OPTS: A. Ép tim ngay | B. Kiểm tra mạch | C. Đánh giá người bệnh | D. Tất cả đúng
+2 | Thời gian vàng hồi sức tim phổi hiệu quả: | B | OPTS: A. 0–3 phút | B. 0–4 phút | C. 0–5 phút | D. 0–6 phút
+3 | Thứ tự CPR (A: đường thở, B: hô hấp, C: tuần hoàn): | B (theo Sổ tay 2025) | OPTS: A. A,B,C | B. B,C,A | C. C,A,B | D. C,B,A | FLAG: Đáp án in gốc là B (B,C,A) – khác chuẩn hồi sức tim phổi thông thường là C–A–B (C), cần đối chiếu!
+4 | Vị trí gốc cổ tay khi ép tim ngoài lồng ngực: | B (theo Sổ tay 2025) | OPTS: A. ½ trên xương sườn | B. ½ dưới xương sườn | C. ½ trên xương ức | D. ½ dưới xương ức | FLAG: Đáp án in gốc là B (½ dưới xương sườn) – khác chuẩn thông thường là ½ dưới xương ức (D), cần đối chiếu!
+5 | CPR khi chỉ có 1 người: | C | OPTS: A. 30:2 | B. 15:2 | C. Tập trung ép tim | D. Tất cả sai
+6 | Dùng lực ép tim: | A | OPTS: A. Phần trên thân người | B. Chỉ cánh tay | C. Tất cả đúng | D. Tất cả sai
+7 | Độ sâu ép tim: | B | OPTS: A. ≥4 cm | B. ≥5 cm | C. 2–3 cm | D. Tất cả đúng
+8 | Tốc độ ép tim: | C | OPTS: A. ≥100 lần/phút | B. 100–120 lần/phút | C. A & B đúng | D. Tất cả sai
+9 | CPR người lớn khi có 2 người: | B | OPTS: A. 15:2 | B. 30:2 | C. 15:1 | D. 30:1
+10 | Tư thế khi ép tim: | A | OPTS: A. Quỳ cạnh cổ và vai nạn nhân | B. Ngồi trên ngực | C. Ngồi trên 2 chân | D. Tất cả đúng
+11 | Cấp cứu nguy kịch không có người đại diện hợp pháp, ai quyết định việc KCB? | Người đứng đầu cơ sở khám bệnh, chữa bệnh.
+12 | Quy trình Báo động đỏ áp dụng cho loại hình BV nào? | Tất cả bệnh viện.
+13 | Ai kích hoạt báo động đỏ nội viện? | Bác sĩ trưởng kíp trực cấp cứu.
+14 | Ai kích hoạt báo động đỏ liên viện? | Trực lãnh đạo bệnh viện trong giờ trực.
+15 | Hoạt động không thể thiếu khi triển khai Báo động đỏ? | Diễn tập.
+16 | Ca nguy kịch cần can thiệp phẫu thuật/thủ thuật khẩn cấp để cứu sống thì kích hoạt gì? | Báo động đỏ.
+17 | Số điện thoại gọi Đội Code Blue tại CIH? | 8115.
+18 | Thời gian Đội Code Blue phải có mặt tại vị trí cấp cứu? | 05 phút.
+19 | Có mấy tình huống Báo động đỏ? | 03 tình huống: nội viện; ngoại viện (tại viện + hỗ trợ chuyên gia ngoại viện); liên viện (hồi sức trên xe cấp cứu và báo BV chuyển đến).
+20 | Thông tư hướng dẫn phòng, chẩn đoán và xử trí phản vệ? | Thông tư 51/2017/TT-BYT.
+21 | Khi NB diễn biến bất thường, NVYT làm gì? | Đánh giá tình trạng NB; xử trí cấp cứu (thở oxy, xử trí ban đầu sốc phản vệ...); báo ngay Bác sĩ; thực hiện y lệnh.
+22 | Các mã khẩn của CIH? | 8115 Code Blue (ngưng tim ngưng thở); 8114 Code Red (cháy nổ); 8113 Code Pink (bắt cóc trẻ em/sơ sinh); 8120 Code Yellow (NB trốn viện); 8120 Code Green (bạo lực nơi làm việc). | FLAG: Tài liệu gốc ghi cả Code Yellow và Code Green đều gọi số 8120.
+23 | Ngưng tim/thở ở khu vực công cộng, hành chính thì làm gì? | Quan sát hiện trường an toàn; kiểm tra phản ứng; gọi 8115 kích hoạt Code Blue và người xung quanh; cấp cứu tại chỗ chờ Đội Code Blue.
+24 | Ngưng tim/thở tại khoa nội trú? | Gọi hỗ trợ xung quanh; nếu đội và phương tiện tại chỗ sẵn sàng thì hồi sức ngay; không sẵn sàng thì gọi 8115; cấp cứu tại chỗ càng sớm càng tốt chờ Đội Code Blue.
+25 | Khi xảy ra cháy nổ tại khoa/phòng? | Giữ bình tĩnh; xác định vị trí và gọi Code Red – 8114; cách ly đám cháy; cháy nhỏ tự dập bằng bình chữa cháy, cháy lớn đóng van khí ga và chuẩn bị sơ tán (ưu tiên NB); chờ hiệu lệnh đội PCCC để sơ tán.
+### Chuyên đề 6: An toàn người bệnh
+1 | An toàn người bệnh là: | D | OPTS: A. Cung cấp dịch vụ giảm thiểu rủi ro/nguy cơ | B. Đảm bảo an toàn trong chăm sóc/điều trị | C. Nền tảng đánh giá chất lượng | D. Tất cả đúng
+2 | Nguyên tắc cơ bản y khoa & ATNB? | First, do no harm (Đầu tiên, không gây hại).
+3 | Số mục tiêu quốc tế về ATNB? | 05 mục tiêu. | FLAG: Sổ tay 2025 ghi 05 mục tiêu (thiếu té ngã); Slide 2023 & Danh mục 2024 Q1 ghi 06 mục tiêu.
+4 | Kể tên các mục tiêu quốc tế về ATNB? | 1. Nhận dạng đúng NB; 2. Nâng cao hiệu quả giao tiếp; 3. Cải thiện an toàn thuốc nguy cơ gây hại cao; 4. Đảm bảo an toàn thủ thuật, phẫu thuật; 5. Giảm thiểu nguy cơ NKBV liên quan chăm sóc. | FLAG: Khác Danh mục 2024 Q1 & Slide 2023 (có thêm mục tiêu 6: Giảm thiểu tổn thương do té ngã).
+5 | 10 vấn đề ưu tiên ATNB toàn cầu (WHO, 3/2018)? | SCYK là gánh nặng bệnh tật thứ 14 (ngang lao, sốt rét); 1/10 NB nhập viện bị sự cố bất lợi; hàng triệu ca dùng thuốc không an toàn tốn hàng tỷ USD/năm; chi phí sự cố chiếm 15% tổng chi phí; đầu tư ATNB tiết kiệm tài chính đáng kể; NKBV ảnh hưởng 14/100 NB nhập viện; >1 triệu tử vong/năm do biến chứng phẫu thuật; chẩn đoán muộn/sai ảnh hưởng điều trị; an toàn bức xạ; tại chăm sóc ban đầu lỗi quản trị chiếm tới một nửa.
+6 | Ý nào là 1 trong 10 vấn đề ưu tiên WHO: | C | OPTS: A. Chi phí không đáng kể | B. Đầu tư không hiệu quả | C. Chẩn đoán muộn/sai ảnh hưởng điều trị | D. Lỗi cá nhân chiếm hầu hết
+7 | Tối thiểu bao nhiêu thông tin định danh NB? | 03/5 yếu tố: Họ tên + Ngày tháng năm sinh (DOB) + giới tính / địa chỉ / mã số NB.
+8 | Ngoài định danh, cần làm gì để chống nhầm lẫn? | Kiểm tra, đối chiếu sự phù hợp với chẩn đoán, chỉ định trước khi cung cấp dịch vụ.
+9 | Thời điểm nhận dạng NB? | Tất cả thời điểm trước khi cung cấp dịch vụ và khi cần kiểm tra an toàn.
+10 | Công cụ nhận dạng bé sau sinh? | Vòng đeo chân và nhãn dán thông tin của mẹ bé (label).
+11 | Cách nhận dạng bé sơ sinh? | Kiểm tra vòng đeo chân và thông tin nhãn dán trùng khớp vòng đeo tay mẹ bé.
+12 | Đeo vòng cho bé khi nào? | Ngay sau sinh tại phòng mổ hoặc phòng sanh.
+13 | Màu vòng đeo chân bé sau sinh? | Bé gái: hồng; bé trai: xanh.
+14 | Số màu vòng đeo tay/chân đang áp dụng tại CIH? | 05 màu.
+15 | Quy định màu vòng? | Trắng: thông thường; Hồng: bé gái sơ sinh; Xanh: bé trai sơ sinh; Đỏ: dị ứng; Vàng: nguy cơ té ngã cao.
+16 | Đọc tên và yêu cầu NB xác nhận: | B (Sai) | OPTS: A. Đúng | B. Sai
+17 | Chỉ cần kiểm tra năm sinh: | B (Sai) | OPTS: A. Đúng | B. Sai
+18 | Số giường, số phòng phù hợp để nhận dạng: | B (Sai) | OPTS: A. Đúng | B. Sai
+19 | Quy trình nhận dạng NB đúng? | 1. Yêu cầu nói đầy đủ họ tên; 2. Hỏi ngày tháng năm sinh; 3. Kiểm tra giới tính/thông tin khác; 4. Đối chiếu câu trả lời với nhãn nhận dạng hồ sơ, tài liệu.
+20 | Thông tin trên vòng nhận dạng? | Họ tên (CMND/hộ chiếu/giấy khai sinh); ngày tháng năm sinh; mã PID; giới tính; số nhập viện.
+21 | Khi nào thay vòng nhận dạng? | Mất; rách, đứt; hư hỏng, không đọc được.
+22 | Trong mọi tình huống phải ưu tiên nhận dạng trước: | B (ưu tiên an toàn NB trước hết) | OPTS: A. Đúng | B. Sai
+23 | Giải pháp đảm bảo an toàn giao tiếp giữa NVYT tại CIH? | Ban hành chính sách/quy trình (bàn giao NB, y lệnh miệng, báo kết quả bất thường); biểu mẫu/sổ bàn giao; huấn luyện; kiểm tra đánh giá; báo cáo và cải tiến.
+24 | Các quy trình bàn giao/y lệnh miệng/báo KQ bất thường nhằm thực hiện mục tiêu nào? | Mục tiêu 2: Nâng cao hiệu quả giao tiếp.
+25 | Sai sót thuốc có thể xảy ra ở: | D | OPTS: A. Kê đơn | B. Cấp phát | C. Thực hành dùng thuốc | D. Tất cả
+26 | Trước khi cho NB dùng thuốc, ĐD cần làm gì? | Thực hiện 05 đúng. | FLAG: Sổ tay 2025 ghi 05 đúng; Slide 2023 & Danh mục 2024 Q46 ghi 06 đúng (thêm đúng y lệnh BS trên HSBA).
+27 | 05 đúng trong an toàn dùng thuốc? | Đúng người bệnh, đúng thuốc, đúng liều, đúng đường dùng, đúng thời gian. | FLAG: Khác 06 đúng ở Slide 2023 & Danh mục 2024 Q46.
+28 | Danh mục LASA thuộc mục tiêu quốc tế nào? | Mục tiêu 3: Cải thiện an toàn thuốc nguy cơ gây hại cao.
+29 | LASA là gì? | Look alike, sound alike (nhìn giống nhau, nghe giống nhau).
+30 | Nhận định KHÔNG ĐÚNG về thuốc nguy cơ gây hại cao: | C | OPTS: A. Dán nhãn “High alert” | B. BS viết rõ/đầy đủ, truyền đạt ĐD | C. Y lệnh miệng được khuyến khích | D. Kê trên Ehos, DS kiểm tra kép độc lập
+31 | Nhận định KHÔNG ĐÚNG về LASA: | B | OPTS: A. Bảo quản cách xa nhau không theo ABC | B. Nhãn nền đỏ, chữ LASA vàng | C. Hạn chế y lệnh miệng/điện thoại | D. Kiểm tra mục đích, chỉ định phù hợp chẩn đoán | FLAG: Đối chiếu Danh mục 2024 Q53: quy định CIH đúng là nền vàng, chữ LASA màu đỏ.
+32 | Mổ cứu NB không thể hỏi ý kiến NB/đại diện, ai quyết định? | Giám đốc bệnh viện.
+33 | Giải pháp an toàn phẫu thuật/thủ thuật tại CIH? | Đánh dấu vị trí phẫu thuật; thực hiện Bảng kiểm ATPT.
+34 | Phòng ngừa sai sót thủ thuật/phẫu thuật: | D | OPTS: A. Bảng kiểm | B. Nhận dạng đúng NB/vị trí | C. Tuân thủ quy trình phòng mổ | D. Tất cả đúng
+35 | Bảng kiểm ATPT có mấy giai đoạn? | 03 giai đoạn.
+36 | Kể tên 03 giai đoạn? | Tiền mê (Sign in); Trước khi rạch da (Time out); Trước khi rời phòng mổ (Sign out).
+37 | 3 đúng trong phẫu thuật theo WHO? | Đúng người bệnh, đúng phương pháp mổ, đúng vị trí mổ.
+38 | Bộ tiêu chí đánh giá mức độ an toàn phẫu thuật của BYT có mấy tiêu chí? | 08 tiêu chí.
+39 | Mức an toàn phẫu thuật CIH đạt năm 2024? | 5/5 (an toàn cao).
+40 | Chỉ tiến hành phẫu thuật khi nào (về pháp lý)? | Đã có giấy cam đoan chấp thuận phẫu thuật của người nhà/người bệnh.
+41 | Ai được làm kỹ thuật phẫu thuật/thủ thuật nguy cơ cao? | NVYT được HĐ KHCN thẩm định đủ điều kiện và Giám đốc BV ra quyết định cho phép.
+42 | Dán vật ma sát, biển cảnh báo toilet/dốc/chuyển tiếp nhằm mục đích gì? | Phòng ngừa té ngã.
+43 | Tiêu chuẩn giường bệnh phòng té ngã: | C | OPTS: A. Có bánh xe | B. Nâng đầu cao | C. Có thanh chắn | D. Tất cả đúng
+44 | Biện pháp giảm té ngã: | D | OPTS: A. Hạn chế mở cửa sổ khi nguy cơ | B. Chuẩn hóa gọi ĐD | C. Dùng “giường thấp” | D. Tất cả đúng
+45 | Tại bậc thang/dốc chuyển tiếp BV thực hiện gì? | Dán biển cảnh báo.
+46 | Phòng té ngã trong nhà vệ sinh? | Dán biển cảnh báo; có tay vịn; chống trơn trượt.
+47 | Giải pháp phòng té ngã BV đang triển khai? | Đảm bảo CSVC; nhận định khu vực outdoor; đánh giá nguy cơ ngay khi khám/nhập viện và khi tình trạng đổi; đeo vòng tay vàng; biển cảnh báo; hướng dẫn poster/lời nói.
+48 | Các thời điểm cần đánh giá nguy cơ té ngã? | Khi vào khám/điều trị; khi nhập viện; tình trạng bệnh thay đổi (sau PT/TT...); sau dùng thuốc an thần; sau té ngã.
+49 | CIH chia nguy cơ té ngã thành mấy cấp? | 03 cấp độ: Thấp (Low), Trung bình (Medium), Cao (High).
+50 | Nhận diện và quản lý NB nguy cơ té ngã tại CIH? | Đeo vòng tay màu vàng và áp dụng biện pháp phòng ngừa tương ứng mức độ.
+51 | Các thang đo đánh giá nguy cơ té ngã thường dùng? | Morse, John Hopkins, Humpty Dumpty.
+52 | Thang đo cho người lớn tại CIH? | Morse.
+53 | Thang đo cho trẻ em và sơ sinh tại CIH? | Humpty Dumpty.
+54 | Thông tin tối thiểu trên mẫu bệnh phẩm (theo BYT)? | 3 thông tin cơ bản.
+55 | Đóng gói bệnh phẩm/nghiệm phẩm cần bao nhiêu lớp? | 03 lớp.
+56 | Căn cứ thực tiễn quan trọng cho hoạt động ATNB theo SYT? | Khảo sát văn hóa an toàn người bệnh.
+57 | Ngoài chỉ định truyền máu đúng phác đồ cần yêu cầu gì? | Sự chấp thuận của NB/thân nhân sau khi được tư vấn.
+58 | Với TTBYT đòi hỏi độ chính xác cao, SYT khuyến cáo gì? | Phân công người phụ trách cân chỉnh lại máy trước khi sử dụng.
+59 | Ban ATNB trực thuộc Hội đồng nào? | Hội đồng QLCL.
+60 | Giải pháp ATNB: | E | OPTS: A. Đơn giản/chuẩn hóa quy trình | B. Tập huấn NVYT | C. Để NB tham gia | D. A & B | E. Tất cả đúng
+61 | Bàn giao NB thực hiện khi: | E | OPTS: A. Trong khoa | B. Giữa các khoa | C. Chuyển viện | D. A & B | E. Tất cả đúng
+### Chuyên đề 7: Quản lý rủi ro và phòng ngừa sự cố y khoa
+1 | Quản lý sự cố là tìm người chịu trách nhiệm để xử phạt: | B (Sai) | OPTS: A. Đúng | B. Sai
+2 | Sự cố suýt xảy ra không cần báo cáo: | B (Sai) | OPTS: A. Đúng | B. Sai
+3 | Thiếu xây dựng quy trình ATNB là: | A | OPTS: A. Lỗi hệ thống | B. Lỗi cá nhân
+4 | Thiếu kiến thức/kỹ năng dù đã được định hướng, tập huấn gây tai biến: | B | OPTS: A. Lỗi hệ thống | B. Lỗi cá nhân
+5 | Không tuân thủ quy trình gây tai biến: | B | OPTS: A. Lỗi hệ thống | B. Lỗi cá nhân
+6 | Cấp phát sai thuốc nhưng NB chưa sử dụng: | C | OPTS: A. Đặc biệt nghiêm trọng | B. Sai biệt | C. Suýt xảy ra | D. Không phải sự cố
+7 | Nguyên nhân SCYK chủ yếu do lỗi cá nhân: | B (Sai) | OPTS: A. Đúng | B. Sai
+8 | Tăng xử phạt sẽ làm hết SCYK: | B (Sai) | OPTS: A. Đúng | B. Sai
+9 | Tất cả SCYK đều có thể phòng ngừa: | B (Sai) | OPTS: A. Đúng | B. Sai
+10 | Ví dụ KHÔNG phải SCYK: | A | OPTS: A. Tử vong do bệnh quá nặng dù điều trị tận tình | B. Phẫu thuật sai vị trí | C. Truyền sai nhóm máu | D. Nhiễm khuẩn vết mổ
+11 | Sự cố tiềm ẩn đã được ngăn chặn kịp chưa gây tổn thương: | B | OPTS: A. Sai biệt | B. Suýt xảy ra (near miss) | C. Đặc biệt nghiêm trọng | D. Không phải sự cố
+12 | Loại sự cố được khuyến khích báo cáo? | Tình huống có nguy cơ gây ra sự cố – near miss.
+13 | Số hình thức báo cáo sự cố tại BV? | 02 (Tự nguyện và bắt buộc).
+14 | Phương thức báo cáo sự cố tại CIH? | Phiếu giấy; miệng (trực tiếp/điện thoại); email phòng QLCL; Intranet; quét mã QR Code.
+15 | Đơn vị đầu mối tiếp nhận báo cáo xác minh, phân tích: | C | OPTS: A. Trưởng đơn vị | B. BGĐ | C. Phòng QLCL | D. Phòng Điều dưỡng
+16 | Email báo cáo sự cố BV? | Qualitymanagement@cih.com.vn.
+17 | Thông tư hướng dẫn báo cáo phòng ngừa SCYK? | Thông tư 43/2018/TT-BYT.
+18 | Nội dung TT 43/2018/TT-BYT: | D | OPTS: A. Báo cáo | B. Phân tích, phản hồi, xử lý | C. Khuyến cáo, cảnh báo, khắc phục | D. Tất cả đúng
+19 | TT 43/2018/TT-BYT KHÔNG áp dụng với: | D | OPTS: A. Tiêm chủng | B. ADR của thuốc | C. AE thử nghiệm lâm sàng | D. Tất cả đúng | E. Tất cả sai
+20 | Nguyên nhân gốc dẫn đến SCYK là gì? | Nguyên nhân có mối quan hệ nhân quả trực tiếp dẫn đến việc xảy ra SCYK.
+21 | Trách nhiệm NVYT khi phát hiện SCYK? | Xử lý tình huống trong khả năng để đảm bảo ATNB; nhận diện SCYK; báo cáo SCYK.
+22 | Hai loại báo cáo sự cố và trách nhiệm? | Bắt buộc: NC3 và SCYK nghiêm trọng; Tự nguyện: NC0, NC1, NC2.
+23 | 06 nhóm SCYK nghiêm trọng (NC3)? | SC phẫu thuật; do trang thiết bị; liên quan quản lý NB; liên quan chăm sóc; do môi trường; được cho là phạm tội hình sự.
+24 | SCYK là: | C | OPTS: A. Tai biến/biến chứng | B. Chưa gây hậu quả | C. Tình huống không mong muốn trong chẩn đoán, chăm sóc, điều trị gây hậu quả, tổn thương | D. Tất cả sai
+25 | SCYK (định nghĩa TT 43): | A | OPTS: A. Tình huống không mong muốn không do diễn biến bệnh lý/cơ địa tác động sức khỏe, tính mạng | B. Do bệnh lý/cơ địa | C. Chưa gây hậu quả | D. Tất cả đúng
+26 | Near-miss: | C | OPTS: A. Đã xảy ra chưa hậu quả | B. Gần xảy ra được chặn kịp | C. Đã xảy ra chưa hậu quả HOẶC gần xảy ra được phát hiện chặn kịp chưa tổn thương | D. Theo dõi không thấy tác động
+27 | Thang máy hỏng kẹt NB 15 phút gây ngợp/hoảng hốt: | B | OPTS: A. Near-miss | B. Sự cố y khoa | C. Sự cố trang thiết bị | D. Không phải SCYK
+28 | Rơi kim xuống đất trúng chân NB gây chảy máu: | A | OPTS: A. Sự cố y khoa | B. Near-miss | C. Sơ suất không nghiêm trọng | D. Tất cả đúng
+29 | Đảm bảo ATNB, phòng ngừa SCYK là nhiệm vụ của: | D | OPTS: A. BGĐ | B. Phòng QLCL | C. Khối lâm sàng | D. Toàn bộ nhân viên BV
+30 | Ý KHÔNG phải nguyên tắc phòng ngừa SCYK: | D | OPTS: A. Nhận diện/báo cáo/phân tích để nâng CL | B. Khuyến khích/bảo vệ | C. Bảo mật hồ sơ | D. Là trách nhiệm của lãnh đạo
+31 | Đối tượng báo cáo SCYK: | D | OPTS: A. Người trực tiếp gây ra | B. Người phát hiện | C. Quản lý khoa/phòng | D. A và B đúng
+32 | “Sai sót đã tiếp cận NB nhưng xác định không gây hại” (TT 43): | C | OPTS: A. Nguy hại | B. Bắt buộc | C. Khuyến khích báo cáo | D. A & B đúng, C sai
+33 | “Tác hại tạm thời, kéo dài thời gian nằm viện để theo dõi” (TT 43): | D | OPTS: A. Là SCYK | B. Nguy hại mức trung bình | C. Khuyến khích báo cáo | D. Tất cả đúng
+34 | Số mức độ nguy hại theo TT 43/2018: | C | OPTS: A. 7 | B. 8 | C. 9 | D. 10
+35 | Phân loại theo mức độ tổn thương? | 04 nhóm: NC0 (chưa xảy ra), NC1 (tổn thương nhẹ), NC2 (tổn thương trung bình), NC3 (tổn thương nặng / SCYK nghiêm trọng).
+36 | Giao nhầm trẻ sơ sinh thuộc nhóm: | D | OPTS: A. NC0 | B. NC1 | C. NC2 | D. NC3
+37 | Loét tì đè độ 3–4 lúc nằm viện thuộc nhóm: | D | OPTS: A. NC0 | B. NC1 | C. NC2 | D. NC3
+38 | Tổng số sự cố trong danh mục bắt buộc báo cáo theo TT 43/2018? | 28 sự cố.
+39 | NB té ngã trong khuôn viên BV thuộc danh mục sự cố: | D | OPTS: A. PT/TT | B. Thuốc & thiết bị | C. Chăm sóc | D. Môi trường
+40 | Mục đích chính điều tra, phân tích báo cáo sự cố? | Tìm lỗi hệ thống/nguyên nhân gốc; học hỏi từ sai sót; phòng ngừa sự cố (tránh lặp lại).
+41 | Năm 2023 CIH nhận bao nhiêu phiếu báo cáo sự cố? | 78 phiếu.
+42 | Hoạt động quan trọng giúp NV học hỏi từ sai sót và phòng ngừa SCYK? | Xây dựng và triển khai các Khuyến cáo an toàn người bệnh.
+### Chuyên đề 8: Kiểm soát nhiễm khuẩn
+1 | Có bao nhiêu đường lây truyền chính trong cơ sở y tế? | 3: Tiếp xúc, không khí, giọt bắn.
+2 | Lây qua tiếp xúc chiếm bao nhiêu % NKBV: | D | OPTS: A. 10% | B. 30% | C. 50% | D. 90%
+3 | Lây qua tiếp xúc chia mấy loại: | B (02: trực tiếp và gián tiếp) | OPTS: A. 1 | B. 2 | C. 3 | D. 4
+4 | Bệnh lây đường không khí: | D | OPTS: A. Lao phổi | B. Sởi | C. Thủy đậu | D. Tất cả đúng
+5 | NB mắc NKBV do: | D | OPTS: A. Nội sinh | B. Ngoại sinh | C. Tuân thủ NVYT | D. Tất cả đúng
+6 | Không tuân thủ gây NKBV: | D | OPTS: A. Vệ sinh tay thấp | B. Dùng chung găng sạch sai | C. Tiêm an toàn thấp | D. Tất cả đúng
+7 | Nguyên nhân phơi nhiễm NVYT: | D | OPTS: A. Kim/vật sắc nhọn | B. Bắn máu/dịch vào mắt/mũi/miệng | C. Da tay không lành lặn tiếp xúc | D. Tất cả đúng
+8 | NKBV thường gặp: | D | OPTS: A. Viêm phổi | B. NK huyết | C. NK vết mổ | D. A, B, C
+9 | Yếu tố tăng nguy cơ NKBV: | D | OPTS: A. Thiết bị/dụng cụ | B. Phẫu thuật | C. Kháng sinh | D. Tất cả đúng
+10 | Thông tư quy định KSNK trong bệnh viện? | Thông tư 16/2018/TT-BYT.
+11 | Thông tư quản lý chất thải y tế? | Thông tư 20/2021/TT-BYT.
+12 | Số bước rửa tay thường quy: | C (6) | OPTS: A. 4 | B. 5 | C. 6 | D. 7 | FLAG: Sổ tay 2025 ghi 6 bước; Slide 2023 ghi 7 bước (có chú thích BYT 6 bước).
+13 | Găng tay, khẩu trang, bông băng, gòn gạc sau sử dụng là chất thải gì? | Chất thải lây nhiễm.
+14 | Công tác KSNK là nhiệm vụ của ai? | Tất cả nhân viên y tế. | FLAG: Khớp chuẩn, nhưng mâu thuẫn với đáp án in gốc câu 66 cùng chuyên đề ("Khoa KSNK").
+15 | NKBV thường xuất hiện sau nhập viện bao lâu? | Sau 48 giờ.
+16 | Giấy bao bì, báo, tài liệu, các tông, túi ni lông? | Chất thải tái chế.
+17 | Số thời điểm bắt buộc vệ sinh tay? | 5.
+18 | Chiến dịch rửa tay toàn cầu WHO thực hiện lần đầu năm nào? | 2008.
+19 | Chiến dịch “Save lives: Clean your hands” thuộc chương trình nào của WHO? | An toàn bệnh nhân toàn cầu.
+20 | Ngày Vệ sinh tay Thế giới? | 5/5 hàng năm.
+21 | Bắt đầu chọn ngày 5/5 từ năm nào? | 2009.
+22 | Chương trình vệ sinh tay thuộc tiêu chí nào trong Bộ tiêu chí CLBV? | C4.3.
+23 | Đường lây vi khuẩn kháng kháng sinh thường gặp nhất: | C | OPTS: A. Không khí | B. Dụng cụ | C. Bàn tay bị nhiễm của NVYT | D. NKBV
+24 | Độ pH bình thường của da tay? | 4,5–5,0.
+25 | Số loại vi khuẩn trên da? | 02 (thường trú và vãng lai).
+26 | Xà bông vệ sinh tay BV cần: | D | OPTS: A. Dạng dung dịch | B. Tính kiềm | C. Dưỡng ẩm | D. Tất cả đúng
+27 | Nồng độ cồn trong dung dịch sát khuẩn tay? | 60%–80%.
+28 | Khả năng diệt khuẩn tăng dần: | C | OPTS: A. Cồn khô, cồn nước, xà bông KK | B. Cồn nước, xà bông KK, cồn khô | C. Xà bông KK, cồn nước, cồn khô | D. Cồn nước, cồn khô, xà bông KK
+29 | Thời gian rửa tay tối thiểu với xà bông và nước? | 30–40 giây.
+30 | Thời gian sát khuẩn tay tối thiểu với cồn (BYT)? | 15–20 giây.
+31 | Lượng hóa chất sát khuẩn tay nhanh 1 lần? | 3–5 ml.
+32 | Đường lây chính vi sinh vật NKBV: | A | OPTS: A. Bàn tay NVYT ô nhiễm | B. Thông khí | C. Bề mặt | D. Thiết bị xâm nhập
+33 | Nguồn lây chính vi sinh vật NKBV: | D | OPTS: A. Nước | B. Không khí | C. NB | D. Bề mặt môi trường liên quan trực tiếp tới NB
+34 | Đối tượng cần tuân thủ vệ sinh tay: | D | OPTS: A. NVYT | B. Học viên | C. Người nhà/khách thăm tham gia chăm sóc | D. Cả 3
+35 | Vị trí tập trung nhiều vi sinh vật nhất trên bàn tay? | Kẽ móng tay.
+36 | Tay không bẩn bằng mắt thường, cồn tốt hơn xà phòng vì? | Tiêu diệt nhanh vi khuẩn có trên tay.
+37 | Nên rửa tay bằng cồn khi: | C | OPTS: A. Tay ẩm ướt | B. Dính máu/dịch thấy được | C. Tay khô và không thấy chất ô nhiễm | D. Cả 3
+38 | Số lần có thể rửa tay bằng cồn/ngày? | Bất kể khi nào tay ô nhiễm khô và không nhìn thấy vết bẩn.
+39 | Điều quan trọng nhất khi rửa tay thường quy? | Chà tay đủ 6 bước.
+40 | Biểu tượng chất thải (hình minh họa 1 trong tài liệu gốc): | B | OPTS: A. Lây nhiễm | B. Nguy hại không lây nhiễm | C. Thông thường | D. Tái chế | FLAG: Câu có hình minh họa biểu tượng gốc – cần xem trực tiếp ảnh trong PDF Sổ tay 2025.
+41 | Biểu tượng chất thải (hình minh họa 2): | A | OPTS: A. Lây nhiễm | B. Nguy hại không lây nhiễm | C. Thông thường | D. Tái chế | FLAG: Câu có hình minh họa biểu tượng gốc – cần xem trực tiếp ảnh trong PDF Sổ tay 2025.
+42 | Biểu tượng chất thải (hình minh họa 3): | D | OPTS: A. Lây nhiễm | B. Nguy hại không lây nhiễm | C. Thông thường | D. Tái chế | FLAG: Câu có hình minh họa biểu tượng gốc – cần xem trực tiếp ảnh trong PDF Sổ tay 2025.
+43 | Đồ ăn, thức uống thừa? | Chất thải thông thường.
+44 | Vỏ hộp thuốc? | Chất thải tái chế.
+45 | Mẫu bệnh phẩm, dụng cụ đựng/dính bệnh phẩm? | Chất thải lây nhiễm.
+46 | Lá cây và chất thải ngoại cảnh? | Chất thải thông thường.
+47 | Thời điểm vệ sinh tay ngừa lây tới NB: | A | OPTS: A. Trước khi chạm vào NB | B. Sau nguy cơ máu/dịch | C. Sau chạm bề mặt quanh NB | D. Sau quy trình sạch/vô khuẩn
+48 | Thời điểm ngừa lây tới NVYT: | B | OPTS: A. Trước chạm NB | B. Sau nguy cơ tiếp xúc máu/dịch cơ thể | C. Chuyển từ vị trí bẩn sang sạch | D. Trước quy trình sạch/vô khuẩn
+49 | Ai chịu trách nhiệm phân loại chất thải y tế: | D | OPTS: A. Thu gom | B. Khoa/phòng | C. Lưu giữ | D. Người làm phát sinh chất thải
+50 | Chất thải rắn y tế phân loại ở đâu: | B | OPTS: A. Khoa/phòng | B. Tại nơi phát sinh | C. Lưu giữ tạm thời | D. Khu lưu giữ
+51 | Lợi ích giảm thiểu chất thải rắn y tế: | D | OPTS: A. Tiết kiệm chi phí | B. Môi trường | C. Sức khỏe & an toàn | D. Cả 3
+52 | Thời gian lưu giữ tối đa chất thải lây nhiễm tại khoa/phòng? | 24 giờ.
+53 | Thời gian lưu giữ tối đa chất thải thông thường tại khoa/phòng? | 24 giờ.
+54 | Phân loại chất thải lây nhiễm sắc nhọn? | Thùng hoặc hộp kháng thủng màu vàng.
+55 | Phân loại chất thải thông thường tái chế? | Túi hoặc thùng lót túi màu trắng.
+56 | Phòng ngừa chuẩn áp dụng phụ thuộc vào: | D | OPTS: A. Chẩn đoán | B. Tình trạng nhiễm trùng | C. Thời điểm chăm sóc | D. Tất cả sai
+57 | Phòng ngừa chuẩn áp dụng cho: | D | OPTS: A. Phẫu thuật | B. HIV/AIDS | C. Viêm gan B | D. Mọi NB không phụ thuộc có mắc bệnh nhiễm trùng hay không
+58 | Ngăn ngừa virus lây qua máu cho NVYT, chú trọng nhất: | B | OPTS: A. Chủng ngừa viêm gan B | B. Coi tất cả máu và dịch đều có khả năng lây nhiễm | C. Ngăn tổn thương xuyên da | D. Tất cả đúng
+59 | Biện pháp KHÔNG thuộc phòng ngừa chuẩn: | D | OPTS: A. Rửa tay | B. PPE đúng | C. Ngừa vật sắc nhọn | D. Kháng sinh dự phòng lây nhiễm
+60 | Biện pháp KHÔNG thuộc phòng ngừa chuẩn: | C | OPTS: A. Vệ sinh tay | B. PPE khi tiếp xúc máu/dịch | C. Mang khẩu trang khi chăm sóc tất cả NB | D. Khử/tiệt khuẩn dụng cụ
+61 | Chăm sóc NB cúm, kiểm soát giọt bắn tốt nhất: | A (theo Sổ tay 2025) | OPTS: A. Luôn bố trí buồng dự phòng lây đường không khí | B. Khẩu trang hiệu lực lọc cao | C. Khẩu trang y tế trong vòng 1 m | D. Khẩu trang y tế khi lấy đờm | FLAG: Đáp án in gốc là A – cần đối chiếu chuyên môn (giọt bắn thường là C: khẩu trang y tế trong vòng 1 m).
+62 | Tháo PPE đầu tiên: | A | OPTS: A. Găng tay | B. Khẩu trang | C. Áo choàng | D. Kính
+63 | Tháo PPE sau cùng: | B | OPTS: A. Găng tay | B. Khẩu trang | C. Áo choàng | D. Kính
+64 | NKBV xảy ra sau nhập viện: | C | OPTS: A. 12h | B. 24h | C. 48h | D. 96h
+65 | NKBV, NGOẠI TRỪ: | D | OPTS: A. Sự cố/sai sót có thể gặp | B. Tỷ lệ 5–10% | C. Chiếm 1/3 chi phí sai sót | D. Không thể phòng ngừa được
+66 | Công tác KSNK là nhiệm vụ của: | C (theo Sổ tay 2025) | OPTS: A. Giám đốc | B. Trưởng khoa | C. Khoa KSNK | D. Tất cả NVYT | FLAG: Đáp án in gốc ghi C (Khoa KSNK), mâu thuẫn với câu 14 cùng chuyên đề ("Tất cả nhân viên y tế" – tương ứng D).
+### Chuyên đề 9: Ngày An toàn người bệnh Thế giới 17/9
+1 | Ngày ATNB Thế giới? | 17/9.
+2 | WHA lần thứ 72 thông qua từ năm nào? | 2019.
+3 | Tại nước phát triển, khoảng bao nhiêu % NB bị tổn hại do SCYK? | 10%.
+4 | Mục tiêu chính của ngày 17/9? | Nâng cao nhận thức và huy động hành động toàn cầu về ATNB.
+5 | Chủ đề & khẩu hiệu 2019? | “An toàn người bệnh: Ưu tiên sức khỏe toàn cầu” (Patient Safety: A Global Health Priority) / “Hãy nói ra vì sự an toàn của người bệnh” (Speak up for patient safety).
+6 | Chủ đề & khẩu hiệu 2020? | “Sức khỏe An toàn cho Người lao động: Ưu tiên An toàn người bệnh” (Health Worker Safety: A Priority for Patient Safety) / “Nhân viên y tế an toàn, Người bệnh an toàn” (Safe health workers, Safe patients).
+7 | Chủ đề & khẩu hiệu 2021? | “Chăm sóc bà mẹ mang thai và trẻ sơ sinh an toàn” (Safe maternal and newborn care) / “Hãy hành động ngay để sinh con an toàn và được tôn trọng” (Act now for safe and respectful childbirth).
+8 | Chủ đề & khẩu hiệu 2022? | “An toàn sử dụng thuốc” (Medication Safety) / “Sử dụng thuốc không gây hại” (Medication without harm).
+9 | Chủ đề & khẩu hiệu 2023? | “Tăng cường sự tham gia của người bệnh nhằm đảm bảo ATNB” (Engaging patients for patient safety) / “Lắng nghe tiếng nói, tâm tư người bệnh” (Elevate the voice of patients!).
+10 | Chủ đề & khẩu hiệu 2024? | “Cải thiện chẩn đoán để đảm bảo ATNB” (Improving diagnosis for patient safety) / “Làm đúng, làm an toàn” hoặc “Chẩn đoán đúng, Điều trị an toàn” (Get it right, make it safe).
+11 | Chủ đề & khẩu hiệu 2025? | “Chăm sóc an toàn cho mọi trẻ sơ sinh và trẻ em” (Safe care for every newborn and every child) / “An toàn người bệnh ngay từ đầu!” (Patient safety from the start!).
+12 | 11 sai sót/sự cố bất lợi thường gặp theo WHO? | Sai sót thuốc; phẫu thuật; nhiễm trùng liên quan chăm sóc; nhiễm trùng huyết; lỗi chẩn đoán; té ngã; huyết khối tĩnh mạch; loét tì đè; truyền máu không an toàn; xác định nhầm NB; tiêm không an toàn.
+13 | Mục tiêu Kế hoạch hành động toàn cầu ATNB của WHO? | Giảm tối đa có thể tác hại có thể tránh được do chăm sóc sức khỏe không an toàn trên toàn cầu.
+14 | Sai sót chẩn đoán chiếm bao nhiêu % tác hại có thể phòng ngừa (WHO 2024)? | gần 16%.
+15 | Màu sắc thắp sáng chính thức ngày 17/9? | màu cam.
+16 | Cơ quan thông qua nghị quyết chọn 17/9? | Hội đồng Y tế Thế giới (WHA).
+17 | Một hoạt động khuyến khích ngày 17/9? | Thắp sáng công trình bằng ánh sáng màu cam.
+18 | Tầm nhìn Kế hoạch hành động toàn cầu ATNB 2021–2030? | Không có NB nào bị tổn hại (Towards zero avoidable harm in health care).
+19 | Một trong 7 mục tiêu chiến lược 2021–2030? | Xây dựng văn hóa an toàn người bệnh.
+20 | Số người tử vong/năm do SCYK có thể phòng ngừa (ước tính WHO)? | 2,6 triệu người.
+21 | “Speak Up” kêu gọi điều gì: | A | OPTS: A. NB và NVYT dám lên tiếng về nguy cơ an toàn | B. Im lặng | C. Giấu sai sót | D. Truyền thông MXH
+22 | Thông điệp cốt lõi WPSD? | Hãy hành động cùng nhau vì an toàn người bệnh.
+23 | “No blame culture” nghĩa là gì? | Không trừng phạt (học hỏi từ sai sót, không đổ lỗi cá nhân).
+24 | Ai đầu tiên mô tả “First, do no harm”: | B | OPTS: A. Nightingale | B. Hippocrates | C. Pasteur | D. Osler
+25 | Yếu tố quan trọng nhất xây hệ thống y tế an toàn theo WHO? | Đào tạo liên tục và xây dựng văn hóa an toàn.
+26 | Vai trò NB nhấn mạnh năm 2023? | Đối tác, tham gia vào kế hoạch điều trị và chăm sóc.
+27 | Sai sót y khoa phổ biến nhất ở trẻ sơ sinh? | Nhầm trẻ sơ sinh.
+28 | Nguyên nhân hàng đầu gây tử vong sơ sinh toàn cầu? | Sinh non và biến chứng chu sinh.
+29 | Biện pháp bắt buộc ngăn nhầm trẻ sơ sinh? | Đeo vòng nhận diện ngay tại phòng sinh/mổ trước khi chuyển trẻ đi.
+30 | Bú mẹ sớm trong vòng 1 giờ sau sinh giúp gì? | Tăng miễn dịch và giảm tử vong sơ sinh.
+31 | Nguy cơ sai sót cao nhất khi kê thuốc cho trẻ em? | Tính sai liều theo cân nặng.
+32 | Biện pháp đơn giản giảm té ngã cho trẻ em? | Giữ trẻ trên giường có thanh chắn và giám sát liên tục.
+33 | “Family-Centered Care” nghĩa là gì? | Gia đình là một phần quan trọng trong chăm sóc an toàn cho trẻ (cùng tham gia và ra quyết định).
+### Chuyên đề 10: Văn hoá giao tiếp – ứng xử
+1 | Thông tư quy tắc ứng xử của NVYT? | Thông tư 07/2014/TT-BYT.
+2 | Ảnh hưởng trải nghiệm NB: | D | OPTS: A. Hiệu quả điều trị | B. Giao tiếp ứng xử | C. Dịch vụ tư vấn | D. Tất cả đúng
+3 | Sổ tay Văn hóa phong cách CIH áp dụng từ khi nào? | Giữa năm 2023.
+4 | Gồm những phần nào? | Văn hóa giao tiếp, Văn hóa tại nơi làm việc, Văn hóa ứng xử.
+5 | Đối tượng áp dụng? | Tất cả nhân viên.
+6 | Nền văn hóa mong muốn? | Tạo nên một tập thể đồng nhất mang hình ảnh phong cách riêng biệt của CIH.
+7 | Khoảng cách lý tưởng để cúi chào khách hàng? | 3 m.
+8 | Ứng xử nên làm với đồng nghiệp? | Vui vẻ, hòa đồng, tôn trọng; hợp tác giúp đỡ; tránh bàn luận đời tư, bình luận tiêu cực gây mất đoàn kết.
+9 | Vai trò xây dựng văn hóa doanh nghiệp: | D | OPTS: A. Kỷ luật | B. Tự giác cá nhân | C. Gương mẫu | D. Tất cả đúng
+10 | Trước hết mỗi nhân viên cần thấu hiểu điều gì? | Giá trị cốt lõi của Bệnh viện.
+11 | “Khách hàng” của CIH gồm ai? | Người bệnh, thân nhân người bệnh, khách thăm/đối tác.
+12 | Khi chào khách hàng cần? | Nụ cười thân thiện, giao tiếp bằng mắt.
+13 | AIDET gồm? | Acknowledge – Introduction – Duration – Explanation – Thank you.
+14 | Khi nhận danh thiếp đối tác? | Nhận bằng hai tay và đọc thông tin trước khi cất.
+15 | Giao tiếp điện thoại KHÔNG nên? | Tranh cãi trên điện thoại.
+16 | Giao tiếp điện thoại NÊN? | Trả lời trong vòng 3 hồi chuông, nêu tên & bộ phận, lắng nghe không cắt ngang.
+17 | Có mặt tại nơi làm việc trước bao nhiêu phút? | 5 phút.
+18 | Trang phục KHÔNG được mặc? | Quần jean rách, váy ngắn trên 10 cm so với đầu gối.
+19 | Khi dùng thang máy? | Nhường khách hàng, lãnh đạo sử dụng trước.
+20 | Chế độ điện thoại trong giờ họp? | Im lặng/rung.
+21 | Báo cáo trong hội họp cần? | Ngắn gọn, đúng trọng tâm, tôn trọng thời gian.
+22 | Lãnh đạo giao tiếp với cấp dưới cần? | Truyền đạt rõ ràng, công bằng, bao dung.
+23 | Nhân viên giao tiếp với lãnh đạo cần? | Tôn trọng, chủ động báo cáo công việc.
+24 | Giao tiếp với đồng nghiệp cần? | Tôn trọng, lắng nghe; thân thiện, cởi mở; lịch sự, chuyên nghiệp.
+25 | Xử lý mâu thuẫn nội bộ cần? | Thẳng thắn, xây dựng vì mục tiêu chung.
+26 | Trong báo cáo công việc cần đảm bảo? | Trung thực, chính xác, kịp thời.
+27 | Khi giao tiếp KHÔNG nên: | B | OPTS: A. Âm lượng vừa đủ | B. Cười nói to nơi có khách | C. Cảm ơn/xin lỗi | D. Giao tiếp bằng mắt
+28 | Nghi thức bắt tay? | Chờ đối tác xã hội cao hơn chìa tay trước.
+29 | Tự giới thiệu? | Nêu tên + bộ phận + thái độ lịch sự, ngắn gọn.
+30 | Trả lời điện thoại nội bộ bắt đầu bằng? | “Tên riêng + Khoa/Phòng xin nghe”.
+31 | Email nội bộ CIH cần? | Tiêu đề rõ ràng, nội dung ngắn gọn, chữ ký điện tử.
+32 | Không được để vật gì nơi khách nhìn thấy? | Thức ăn, đồ uống cá nhân.
+33 | Đi cầu thang bộ, nam và nữ đi thế nào? | Nữ đi trước khi lên, nam đi trước khi xuống.
+34 | Giao tiếp đồng nghiệp quan trọng nhất: | A | OPTS: A. Luôn tôn trọng, lắng nghe | B. Chỉ lo việc mình | C. Tránh giao tiếp | D. Chỉ nói khi được hỏi
+35 | Với đồng nghiệp cần tránh? | Tò mò đời tư, bình luận xấu.
+36 | Góp ý hành vi chưa đúng của đồng nghiệp: | A | OPTS: A. Thiện chí, xây dựng | B. Phê bình công khai | C. Nói sau lưng | D. Làm ngơ
+37 | Đến phòng lãnh đạo cần? | Gõ cửa nhẹ trước khi bước vào.
+38 | Cụm từ nên thường xuyên sử dụng? | “Cảm ơn/ Xin lỗi”.
+39 | Giao nhận hàng hóa cá nhân trong giờ làm việc? | Hạn chế; có thể nhận vào giờ nghỉ trưa hoặc sau giờ làm việc.
+40 | Mang đồ ăn, khu vực ăn uống? | Không mang thức ăn có mùi vào khu vực làm việc.
+### Chuyên đề 11: Quizzes – Trò chơi ô chữ
+1 | Tiêu chuẩn AACI là tiêu chuẩn …… | (Chưa có đáp án in sẵn trong Sổ tay 2025 – trang 106.) | FLAG: Ô chữ gốc không kèm đáp án.
+2 | Lấy người bệnh làm ……….. | (Chưa có đáp án in sẵn trong Sổ tay 2025 – trang 106.) | FLAG: Ô chữ gốc không kèm đáp án.
+3 | Khảo sát ………… người bệnh và nhân viên y tế. | (Chưa có đáp án in sẵn trong Sổ tay 2025 – trang 106.) | FLAG: Ô chữ gốc không kèm đáp án.
+4 | Bộ Tiêu chí đánh giá ………. Bệnh viện Việt Nam. | (Chưa có đáp án in sẵn trong Sổ tay 2025 – trang 106.) | FLAG: Ô chữ gốc không kèm đáp án.
+5 | Quản lý chất lượng là hoạt động cải tiến ………….. | (Chưa có đáp án in sẵn trong Sổ tay 2025 – trang 106.) | FLAG: Ô chữ gốc không kèm đáp án.
+6 | Ngày 17/9 hàng năm là Ngày …….. người bệnh Thế giới. | (Chưa có đáp án in sẵn trong Sổ tay 2025 – trang 106.) | FLAG: Ô chữ gốc không kèm đáp án.
+7 | Học hỏi từ sai sót thông qua hoạt động báo cáo phòng ngừa ………… | (Chưa có đáp án in sẵn trong Sổ tay 2025 – trang 106.) | FLAG: Ô chữ gốc không kèm đáp án.
+</script>
+
+<script type="text/plain" id="raw-slide2023">
+### Câu hỏi mở – Mô hình QLCL–ATNB tại CIH (9/2023)
+1 | Chất lượng là gì? | Định hướng trong slide: đáp ứng nhu cầu hợp lý của đối tượng phục vụ theo ISO; gồm An toàn + Hiệu quả + Hài lòng.
+2 | Vai trò của quản lý chất lượng trong sự phát triển của bệnh viện? | Định hướng trong slide: tạo cạnh tranh thu hút/giữ NB và nhân viên, tăng hài lòng, giúp BV phát triển bền vững.
+3 | Làm thế nào để đảm bảo và nâng cao chất lượng? | Định hướng trong slide: cải tiến liên tục PDCA, xây dựng kế hoạch–đảm bảo–kiểm soát–cải tiến chất lượng, tuân thủ chuẩn quốc gia/quốc tế, phát triển chuyên môn, quản lý rủi ro & sự thay đổi, đổi mới sáng tạo.
+</script>
+
+<script type="text/plain" id="raw-danhmuc2024">
+### Mục A: Các nội dung về An toàn người bệnh
+1 | Các Mục tiêu Quốc tế về ATNB? | 06 mục tiêu: (1) Nhận dạng đúng NB; (2) Cải tiến truyền đạt thông tin hiệu quả; (3) Cải tiến an toàn thuốc nguy cơ gây hại cao; (4) Đảm bảo an toàn thủ thuật, phẫu thuật; (5) Giảm thiểu nguy cơ NKBV – vệ sinh tay; (6) Giảm thiểu tổn thương do té ngã. | FLAG: Sổ tay 2025 CĐ6 Q3–4 chỉ ghi 05 mục tiêu (thiếu té ngã); Slide 2023 & Danh mục 2024 ghi 06 mục tiêu.
+2 | Thông tin CHÍNH nhận dạng NB? | Hỏi câu hỏi mở, tối thiểu 3 yếu tố: Họ tên, Ngày tháng năm sinh, PID (trùng tên & DOB thêm địa chỉ, SĐT). Nhận dạng Mẹ: Họ tên, DOB, ID (trùng thêm địa chỉ, SĐT). Nhận dạng Bé (2 vòng chân): vòng chân màu hồng (gái)/xanh (trai) đeo sau sinh tại PM/phòng sanh + vòng chân có label giống vòng mẹ (đeo hờ trên tay sản phụ trước sinh). KHÔNG dùng số giường, số phòng.
+3 | Thời điểm nhận dạng NB? | Trước mọi dịch vụ: cấp thuốc/truyền máu, lấy máu/bệnh phẩm, điều trị/quy trình, PT/TT, CĐHA, cung cấp suất ăn, bàn giao hồ sơ xuất viện, trẻ sơ sinh xuất viện...
+4 | Giải pháp an toàn giao tiếp giữa NVYT? | Chính sách/quy trình (bàn giao chuyển ca/khoa/viện, báo KQ bất thường qua điện thoại, y lệnh miệng – không khuyến khích); biểu mẫu/sổ bàn giao; huấn luyện; kiểm tra thường xuyên/định kỳ; báo cáo kết quả.
+5 | Quy trình bàn giao NB giữa các khoa? | ĐD giao liên hệ khoa nhận báo tình trạng, TTBYT cần thiết, giờ nhận; dùng phiếu bàn giao và ký nhận hai bên.
+6 | Quy trình bàn giao giữa các tua trực? | ĐD: bàn giao số NB, tình trạng, thuốc, KQ cần theo dõi, việc tiếp theo; ghi chép ký giao nhận trên phiếu bàn giao tua/ca. BS: trực tiếp bàn giao tổng số bệnh (qua hồ sơ) và ca nặng/phức tạp (tại giường).
+7 | Xử trí khi NB diễn biến bất thường? | Đánh giá tình trạng; xử lý cấp cứu (thở oxy, xử trí ban đầu sốc phản vệ...); báo ngay BS điều trị/BS trực; thực hiện y lệnh.
+8 | Xử trí nghi ngờ ngưng tim, ngưng thở? | Khu công cộng/hành chính: quan sát an toàn hiện trường (dây điện...), kiểm tra phản ứng, gọi hỗ trợ + 8115 (Code Blue), cấp cứu tại chỗ chờ đội. Khu lâm sàng: gọi hỗ trợ; có đội & phương tiện sẵn thì hồi sức ngay; chưa sẵn thì gọi 8115 và cấp cứu tại chỗ chờ hỗ trợ.
+9 | Khi nào kích hoạt BĐĐ nội viện và ngoại viện? | Nội viện (Trưởng tua kích hoạt): nguy kịch cần mổ/thủ thuật quá khả năng khoa. Ngoại viện (BGĐ kích hoạt qua hotline): quá khả năng BV, cần chuyên gia ngoài (mạch máu, PT tim...). (Lưu ý: ca đã chẩn đoán rõ, diễn biến nặng quá khả năng BV không thuộc BĐĐ.)
+10 | Quy trình BĐĐ nội viện và ngoại viện/liên viện? | 3 tình huống (nội viện; ngoại viện – hỗ trợ chuyên gia/thiết bị; liên viện – hồi sức trên xe báo BV nhận). Cấp cứu hồi sức ổn định chuyển PM trong 15 phút; kích hoạt BĐĐ nội viện (BGĐ, Ngoại, CĐHA, XN, ICU, Gây mê) có mặt tại PM trong 5 phút hội chẩn nhanh trước khi quyết định BĐĐ ngoại viện.
+11 | Quy trình xử trí cháy nổ tại khoa? | Giữ bình tĩnh; xác định vị trí, gọi Code Red – 8114; cách ly đám cháy; cháy nhỏ dùng bình dập tắt, cháy lớn đóng van ga & chuẩn bị sơ tán; chờ hiệu lệnh PCCC cơ sở để sơ tán.
+12 | Giải pháp an toàn thủ thuật/phẫu thuật? | Chính sách/quy trình; đánh dấu vị trí PT (Site marking); đủ 3 bước Bảng kiểm ATPT (lưu ý ai làm, ai ký).
+13 | Quy định đánh dấu vị trí PT? | PHW-OT-006 (08/8/2022) & MEMO-BOD-002/2022/V1 (01/9/2022): hoàn thành tại khoa nội trú/PK trước khi chuyển PM; ký hiệu mũi tên; do người trực tiếp PT/TT thực hiện; kiểm tra xác minh mỗi lần bàn giao và lần cuối trước khi mổ (trừ trường hợp miễn đánh dấu).
+14 | Giải pháp phòng ngừa té ngã? | CSVC; biển cảnh báo; nhận định outdoor; đánh giá nguy cơ bằng phiếu ngay khi vào khám/nhập viện và đánh giá lại khi đổi tình trạng; đeo vòng vàng; hướng dẫn poster/lời nói/biển báo.
+15 | Thời điểm đánh giá nguy cơ té ngã? | Khi vào khám/điều trị; khi nhập viện; tình trạng bệnh thay đổi (sau PT/TT...); sau dùng thuốc an thần; sau té ngã.
+16 | Dấu hiệu xác định NB có thể mắc bệnh truyền nhiễm (mùa dịch)? | Dấu hiệu đặc trưng (mẩn đỏ, bóng nước da...); sốt cao; ho, hắt hơi; bệnh sử từ vùng dịch về.
+17 | Xử trí khi xác định NB mắc bệnh truyền nhiễm? | Trang bị PPE cho NB & NVYT; phân luồng khám; đưa vào phòng cách ly; chuyển viện theo phân luồng BYT/SYT.
+18 | Ngày ATNB Thế giới? | 17/9 hàng năm (từ 2019). Năm 2024: “Improving diagnosis for patient safety” (“Nâng cao năng lực chẩn đoán vì sự an toàn của người bệnh”).
+19 | Có bao nhiêu loại báo cáo sự cố? | 02 loại (PHW-QM-004, v6, 15/7/2023): Tự nguyện (NC0/near miss, NC1, NC2) và Bắt buộc (NC3 hoặc danh mục SCYK nghiêm trọng).
+20 | Cách thức báo cáo sự cố? | Intranet (mục Báo cáo sự cố); quét mã QR; form giấy; gọi/báo trực tiếp Phòng QLCL; gửi email. (Ngoại trừ NC3/nghiêm trọng phải báo ngay BGĐ, các ca còn lại ưu tiên an toàn NB trước rồi mới báo cáo.)
+21 | BV làm gì sau khi tiếp nhận báo cáo SCYK? | Tìm hiểu nguyên nhân; thu thập dữ liệu phân tích nguyên nhân gốc (tập trung lỗi hệ thống); ban hành khuyến cáo phòng ngừa; giám sát sau khuyến cáo tránh lặp lại. (Năm 2024 ban hành 04 Khuyến cáo ATNB toàn viện.)
+22 | Chính sách khuyến khích báo cáo sự cố? | Ban hành quy trình quản lý sự cố; tập huấn nhận biết/cách báo cáo; chính sách khen thưởng (đặc biệt near miss).
+23 | Các mã khẩn hiện nay của BV? | Code Blue (ngưng tim ngưng thở); Code Red (cháy nổ); Code Pink (bắt cóc trẻ/sơ sinh); Code Green (bạo lực nơi làm việc); Code Yellow (NB mất tích).
+### Mục B: Các câu hỏi Quản lý chất lượng
+24 | Điểm chất lượng năm 2023 của CIH (SYT đánh giá)? | 4.33/5.
+25 | Điểm tự chấm 83 tiêu chí năm 2024 của CIH? | 4.44/5.
+26 | Số mức mỗi tiêu chí CLBV? | 05 mức.
+27 | Bộ tiêu chí CLBV VN gồm mấy tiêu chí, phần, và CIH áp dụng bao nhiêu? | 83 tiêu chí, 5 phần (A, B, C, D, E); CIH áp dụng 82/83 (trừ A4.4 – xã hội hóa).
+28 | Năm 2024 BV thực hiện bao nhiêu dự án CTCL toàn viện? Kết quả? | 08 dự án; đạt 08/08 (100%).
+29 | Năm 2025 BV thực hiện bao nhiêu dự án CTCL toàn viện? | 06 dự án.
+30 | Đề án CTCL 2024 của khoa/phòng bạn (mục tiêu, kết quả/tiến độ)? | (Nội dung đặc thù từng đơn vị: lãnh đạo khoa/ĐDT/thành viên Mạng lưới QLCL phổ biến.)
+31 | Vai trò của bạn trong đề án CTCL đơn vị? | (Lãnh đạo khoa/ĐDT/Mạng lưới QLCL phổ biến.)
+32 | Năm 2024 BV đo lường chỉ số CL nào, kết quả, có phổ biến không? | (Tài liệu dẫn chiếu: Sổ tay kết quả chỉ số CL 2023 – REPORT-2 2023 trên Intranet.) | FLAG: Danh mục 2024 dẫn chiếu tài liệu năm 2023.
+33 | Năm 2024 khoa/phòng bạn đo lường bao nhiêu chỉ số CL, kết quả? | (Đơn vị tự phổ biến.)
+34 | Các đợt tập huấn/phổ biến của Phòng QLCL trong năm 2024? | AIDET; phong cách CIH; đánh giá rủi ro/quản lý nguy cơ; xây dựng CSCL; đề án CTCL; quy trình ứng phó khẩn cấp; BTC AACI; Bản tin QLCL–ATNB hàng quý (tài liệu dẫn chiếu năm 2023: 4 bản tin). | FLAG: Danh mục 2024 dẫn chiếu số bản tin năm 2023.
+35 | Nội dung tập huấn gần nhất? | Hướng dẫn kiểm tra đánh giá CLBV 2024; xây dựng CSCL, đề án CTCL và danh mục rủi ro năm 2025.
+36 | Phòng QLCL có gửi văn bản/kết quả giám sát về khoa/phòng? | Hàng tháng gửi báo cáo cập nhật đề án CTCL cấp BV; báo cáo CSCL hàng năm; báo cáo giám sát tuân thủ quy trình/6 mục tiêu ATNB; báo cáo kiểm định HSBA.
+37 | Cách tra cứu thông tin QLCL–ATNB? | Bảng thông tin CL khoa; Intranet → PHÒNG BAN → Quản lý chất lượng; liên hệ trực tiếp Phòng QLCL.
+38 | Kết quả khảo sát hài lòng chung năm 2024? | Ngoại trú: 99,65%; Nội trú: 99,71%; NVYT: 94,5%.
+39 | Kết quả khảo sát văn hóa ATNB 2024? | 4.08/5 (năm 2023: 3.97/5).
+40 | Tỷ lệ tuân thủ vệ sinh tay khoa và toàn viện? | (Xem báo cáo tuân thủ VST 2024 – Khoa KSNK.)
+41 | Tỷ lệ nhiễm khuẩn khoa và toàn viện? | (Xem báo cáo KSNK 2024 – Khoa KSNK.)
+42 | Trung bình 1 ĐD/BS tại khoa chăm sóc bao nhiêu NB? | (Đơn vị tự phổ biến.)
+43 | Slogan bệnh viện? | Putting Patient First – Sẵn sàng vì Người bệnh.
+44 | Slogan của khoa? | (Đơn vị tự phổ biến.)
+45 | Vị trí tìm hồ sơ/chính sách/quy trình/phác đồ/biểu mẫu? | CS 2013–2017: R:\000000.SOP.2013-2017; CS từ 2018 trở đi, QTKT (kèm hard copy tại khoa), phác đồ điều trị: Intranet → mục “TÀI LIỆU”; biểu mẫu: R:\05. MEDICAL AFFAIRS\01. MEDICAL AFFAIRS FORMS; tài liệu điều dưỡng: ổ đĩa Nursing Q.
+### Mục C: Dược và Vật tư trang thiết bị
+46 | Trước khi cho NB dùng thuốc, ĐD cần làm gì? | Kiểm tra 6 ĐÚNG: thuốc, liều, đường dùng, thời gian, người bệnh, y lệnh BS trên HSBA. | FLAG: Sổ tay 2025 ghi 05 đúng; Slide 2023 & Danh mục 2024 ghi 06 đúng.
+47 | Thời điểm thực hiện 6 ĐÚNG? | Trước khi cho người bệnh sử dụng thuốc.
+48 | Quy trình xử trí thuốc hết hạn và cận hạn? | Hết hạn: chuyển vào kho biệt trữ do khoa Dược quản lý, hàng năm lập hội đồng hủy. Cận hạn (<6 tháng): thuốc dùng nhiều sẽ điều chuyển qua khoa Dược để cấp khoa khác; thuốc ít dùng thường quy (giải độc, cấp cứu...) giữ tại khoa đến hết hạn rồi biệt trữ và lãnh mới.
+49 | Tần suất kiểm tra thuốc cấp cứu tại khoa lâm sàng? | Hàng ngày (cảm quan thuốc trên xe); hàng tuần (sáng thứ hai cắt seal kiểm toàn bộ); mỗi 03 tháng (Dược kiểm chéo cùng lầu trại); đột xuất sau ca cấp cứu có dùng thuốc.
+50 | Nhận biết và xử trí ban đầu choáng phản vệ (TT 51/2017/TT-BYT)? | Nhận biết (≥1 triệu chứng): mày đay/phù mạch nhanh; khó thở/tức ngực/thở rít; đau bụng/nôn; tụt HA/ngất; rối loạn ý thức. Xử trí (vai trò ĐD): ngừng tiếp xúc dị nguyên; tiêm/truyền adrenalin; nằm tại chỗ đầu thấp (nghiêng trái nếu nôn); thở oxy (người lớn 6–10 L/p, trẻ em 2–4 L/p qua mặt nạ hở); đánh giá hô hấp/tuần hoàn/ý thức/da niêm mạc; ép tim/bóp bóng nếu ngưng hô hấp tuần hoàn. | FLAG: Lưu lượng oxy NL 6–10 L/p (khác nhẹ bài giảng Phản vệ 2021 slide 18 ghi 6–8 L/p).
+51 | Xử trí thuốc dùng một nửa/phần dư? | Đơn liều: hủy phần dư tại khoa lâm sàng. Đa liều: dán nhãn ghi ngày sử dụng lần đầu, bảo quản theo NSX, hủy sau thời gian NSX quy định hoặc >28 ngày hoặc nghi nhiễm bẩn. Gây nghiện/hướng thần/tiền chất: bơm thuốc dư vào bơm tiêm sạch (ghi thông tin NB, tên thuốc, lượng trả) trả về khoa Dược tổng hợp hủy hàng năm theo công văn gửi Sở Y tế.
+52 | Quy trình lưu trữ thuốc NB tại khoa? | Dược phát vào khay riêng từng NB có nhãn từng thuốc; khoa bảo quản tại phòng thuốc theo nhiệt độ/độ ẩm NSX; mỗi cữ lấy kiểm tra và dùng, cữ còn lại trả khay về phòng thuốc; thuốc lạnh chuyển bằng thùng xốp bảo quản lạnh và cất ngay tủ lạnh thuốc khoa.
+53 | Thuốc LASA là gì, nguyên tắc bảo quản và sử dụng? | Look Alike – Sound Alike (3 loại: bao bì trực tiếp/gián tiếp giống, đọc/viết giống). Bảo quản: để cách xa nhau, không theo ABC; dán nhãn nền vàng chữ LASA màu đỏ. Kê đơn/cấp phát: hạn chế y lệnh miệng/điện thoại; kiểm tra mục đích & chỉ định hợp chẩn đoán; có thể viết cả tên gốc và biệt dược/viết hoa nhấn mạnh; kiểm đủ biệt dược–hoạt chất–hàm lượng–đường dùng; giải thích rõ để NB phân biệt. | FLAG: Quy định màu CIH là nền vàng chữ đỏ (khớp với việc Sổ tay 2025 CĐ6 Q31 bác bỏ "nền đỏ chữ vàng").
+54 | Thuốc nguy cơ cao/cảnh báo cao và nguyên tắc? | Thuốc nguy cơ tổn hại đáng kể/tử vong khi sai sót. Bảo quản: ngăn tủ riêng dán nhãn “Thuốc nguy cơ gây hại cao”; thuốc lạnh để hộp riêng dán nhãn trong tủ lạnh chung; Insulin & Heparin có thể lưu tại khoa lâm sàng, gây nghiện/hướng thần tiêm theo chính sách kiểm soát đặc biệt; thuốc còn lại chỉ lưu kho Dược chính; cấp phát dán nhãn “HIGH ALERT”. Sử dụng: kiểm tra kép độc lập (ĐD + ĐD/BS/DS khác) trước mỗi liều, khi thay đổi y lệnh, khi đổi ca/bàn giao (chỉ miễn trừ khi cấp cứu dưới giám sát đặc biệt của BS), ghi nhận HSBA, dán nhãn chai/lọ sẵn sàng dùng; BS kê rõ/đầy đủ, không khuyến khích y lệnh miệng.
+55 | Kiểm tra máy thở đảm bảo KSNK trước khi dùng? | Tình trạng máy/thông số kỹ thuật tốt; bình làm ẩm (waterstret), ống nối dây sạch; bộ dây đóng gói kín không hở/rách, chỉ thị còn hạn sau xử lý.
+56 | Bảo trì, bảo dưỡng, sửa chữa TTBYT? | Hàng năm Phòng TTBYT và Phòng QLHT lập kế hoạch kiểm định/bảo trì định kỳ (nội bộ & bên ngoài), ghi tem dán và cập nhật QR Code hệ thống; khi hỏng báo 2 phòng liên quan, sửa xong kiểm tra kép (double check) và ký xác nhận.
+### Mục D: Các nội dung về 5S
+57 | Kể tên 5S theo trình tự? | S1: Sàng lọc; S2: Sắp xếp; S3: Sạch sẽ; S4: Săn sóc (Chuẩn hóa); S5: Sẵn sàng (Duy trì).
+58 | Mục đích thực hiện 5S? | Đảm bảo an toàn; môi trường làm việc hiệu suất cao, chuyên nghiệp; giảm thiểu lãng phí.
+59 | Giải thích từng S? | Sàng lọc: bỏ vật không cần, giữ vừa đủ. Sắp xếp: đặt đúng nội dung đúng vị trí quy định. Sạch sẽ: dành 5–10 phút mỗi ngày làm 5S. Chuẩn hóa: biến S1–S3 thành quy trình/quy định. Duy trì: xây văn hóa 5S, khen thưởng và xử phạt công minh.
+</script>
+
+<script>
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'cih_qlcl_atnb_phanve_v1';
+
+  const SOURCES = [
+    { id: 'all', name: 'Tất cả nguồn' },
+    { id: 'phanve2021', name: 'Phản vệ 2021 – PGS.TS.BS. Phạm Thị Ngọc Thảo', short: 'Phản vệ 2021' },
+    { id: 'sotay2025', name: 'Sổ tay QLCL–ATNB v03 – 2025', short: 'Sổ tay 2025' },
+    { id: 'danhmuc2024', name: 'Danh mục dự kiến kiểm tra 2024 (18/4/2025)', short: 'Danh mục 2024' },
+    { id: 'slide2023', name: 'Slide Mô hình QLCL–ATNB 9/2023', short: 'Slide 2023' }
+  ];
+
+  const CHECKLIST_2024 = [
+    'Tất cả NVYT và PSO/CS tuân thủ 100% IPSG (nhất là nhận diện NB).',
+    'Hoàn thành HSBA đúng quy định.',
+    'Khoa/phòng ngăn nắp, bảo mật HSBA.',
+    'Kiểm tra hạn kiểm định TTBYT/vật tư, hồ sơ bảo trì máy thở, phân loại rác, sắp xếp thuốc nguy cơ cao, chuông gọi ĐD, màu vòng tay nhận dạng.',
+    'Nắm mã khẩn và hotline.',
+    'Trang phục đúng chuẩn và mang thẻ NV.',
+    'Hạn chế đồ nhựa dùng một lần.',
+    'Cập nhật Bảng Thông Tin Chất Lượng.'
+  ];
+
+  const AUDIT_NOTES = [
+    { group: 'Trùng câu', src: 'Sổ tay 2025 · CĐ1 Q57 & Q58', detail: 'Trùng nguyên văn nội dung: "Sự cố gần như sắp xảy ra (Near-miss)". Đã gắn cờ DUP ở CĐ1 Q58 để có thể ẩn nhanh khi ôn.' },
+    { group: 'Mâu thuẫn chuẩn', src: 'IPSG (Mục tiêu quốc tế ATNB)', detail: 'Sổ tay 2025 (CĐ6 Q3–4) ghi 05 mục tiêu (thiếu té ngã); Slide 2023 và Danh mục 2024 (Q1) ghi 06 mục tiêu.' },
+    { group: 'Mâu thuẫn chuẩn', src: 'Nguyên tắc dùng thuốc an toàn', detail: 'Sổ tay 2025 (CĐ6 Q26–27) ghi 05 đúng; Slide 2023 và Danh mục 2024 (Q46) ghi 06 đúng (thêm đúng hồ sơ / y lệnh BS trên HSBA).' },
+    { group: 'Mâu thuẫn chuẩn', src: 'Số bước vệ sinh tay', detail: 'Sổ tay 2025 (CĐ8 Q12) ghi 6 bước; Slide 2023 ghi 7 bước (có chú thích BYT 6 bước).' },
+    { group: 'Đối chiếu quy định', src: 'Màu nhãn LASA', detail: 'Sổ tay 2025 (CĐ6 Q31) xác định "nền đỏ, chữ vàng" là sai; Danh mục 2024 (Q53) nêu rõ quy định CIH là nền vàng, chữ LASA màu đỏ.' },
+    { group: 'Đáp án cần đối chiếu', src: 'Sổ tay 2025 · CĐ4 Q70, CĐ5 Q3–4 & Q22, CĐ8 Q61 & Q66', detail: 'CĐ4 Q70 gốc chọn B ("xác định mục tiêu cần đạt trong giai đoạn đầu là cần thiết"); CĐ5 Q3–4 (CPR) gốc in B cho cả hai (B,C,A và ½ dưới xương sườn) khác chuẩn C–A–B (C) và ½ dưới xương ức (D); CĐ5 Q22 cả Code Yellow và Code Green đều ghi 8120; CĐ8 Q61 (cúm/giọt bắn) gốc ghi A thay vì C; CĐ8 Q66 (KSNK) gốc ghi C (Khoa KSNK), mâu thuẫn với Q14 ("Tất cả NVYT").' },
+    { group: 'Mốc điểm số', src: 'CLBV & Văn hóa ATNB tại CIH', detail: 'Điểm CLBV: 2023 = 4.33/5 → tự chấm 2024 = 4.44/5 → SYT đánh giá 2024 = 4.38. Điểm văn hóa ATNB: 2023 = 3.97/5 → 2024 = 4.08/5 → 2025 = 3.88/5.' },
+    { group: 'Chưa có đáp án / ảnh', src: 'Sổ tay 2025 · CĐ11 & CĐ8 Q40–42', detail: '7 câu ô chữ trang 106 Sổ tay 2025 không in đáp án; CĐ8 Q40–42 có biểu tượng minh họa nên cần xem trực tiếp ảnh trong PDF gốc.' },
+    { group: 'Lỗi đánh máy / dẫn chiếu', src: 'Bộ QLCL–ATNB (2024–2025)', detail: '"Odering" (CĐ1 Q47), "55" thay cho "5S" (CĐ4 Q38, Q41), "kèm" thay cho "kém" (CĐ4 Q45); Danh mục 2024 Q32/Q34 dẫn chiếu tài liệu năm 2023.' },
+    { group: 'Mâu thuẫn nội bộ', src: 'Phản vệ 2021 (sl. 8, 13–19, 21, 23–24, 32)', detail: '(1) Tiêm TM chậm adrenalin ở TE: sl.15 ghi không áp dụng vs sơ đồ sl.19 ghi TE lớn 0,3 ml (không dùng <10 kg). (2) Bolus Lipid 20% NL: sl.21 (PL IV TT 51/2017) ghi NL 100 ml, TE 2 ml/kg vs sl.32 ghi chung 2 ml/kg. (3) Liều/nhắc adrenalin TB & dịch: sl.13 (TE ≤1/3 ống, 5–15p, 500 ml, chỉnh TTM 5p) vs sl.14–16 (theo kg, 3–5p, 10–20 ml/kg/10–20p, chỉnh TTM 3–5p) vs sl.18 (0,01 mg/kg, max 0,5/0,3 mg, 5–15p, 5–10 ml/kg) vs hình sl.19 (bolus 20 ml/kg trong 1–2p áp lực). (4) Ngưỡng test lẩy da: sl.23 ≥3 mm vs Bảng 1.10 sl.24 ≥2 mm. (5) Phân độ: sl.8 (Ring & Messner 4 độ, Brown 3 độ) vs TT 51/2017 (Độ I nhẹ, II nặng, III nguy kịch, IV ngừng tuần hoàn). (6) Oxy: sl.18 ghi 6–8 L/p vs Danh mục 2024 Q50 ghi NL 6–10 L/p, TE 2–4 L/p.' },
+    { group: 'Lỗi OCR & nội dung thiếu', src: 'Phản vệ 2021', detail: '"Anaphylatoid" (sl.3), "Ring và Messner" & "Độ VI" (sl.8), "khò khòe/stidor" (sl.10), "SASCIA/aderenalin" (sl.16), trùng mục "II." (sl.22), "Demographism" (sl.24), nhầm "Thông tư 15" (sl.25). PDF liệt kê 9 trường hợp đặc biệt nhưng chỉ trình bày chi tiết 5 mục và không in thành phần hộp thuốc cấp cứu PV mục I Phụ lục V.' }
+  ];
+
+  // Normalize Vietnamese text for accent-insensitive search
+  function normText(s) {
+    return (s || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'd');
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function parseBlock(sourceId) {
+    const el = document.getElementById('raw-' + sourceId);
+    if (!el) return [];
+    const lines = el.textContent.split('\n');
+    const items = [];
+    let category = '';
+    for (let raw of lines) {
+      const line = raw.trim();
+      if (!line) continue;
+      if (line.startsWith('### ')) {
+        category = line.slice(4).trim();
+        continue;
+      }
+      const parts = line.split(' | ');
+      const num = parseInt(parts[0], 10);
+      let idx = 1;
+      let level = '';
+      if (parts[idx] === '[CL]' || parts[idx] === '[MR]') {
+        level = parts[idx].slice(1, 3);
+        idx++;
+      }
+      const q = (parts[idx++] || '').trim();
+      const a = (parts[idx++] || '').trim();
+      let opts = [];
+      let flag = '';
+      let isDup = false;
+      for (let i = idx; i < parts.length; i++) {
+        const p = parts[i].trim();
+        if (p.startsWith('OPTS:')) {
+          opts.push(p.slice(5).trim());
+        } else if (p.startsWith('FLAG:')) {
+          flag = (flag ? flag + ' ' : '') + p.slice(5).trim();
+        } else if (p.startsWith('DUP:')) {
+          isDup = true;
+          flag = (flag ? flag + ' ' : '') + 'Trùng lặp: ' + p.slice(4).trim();
+        } else if (/^[A-E]\.\s/.test(p)) {
+          opts.push(p);
+        }
+      }
+      // Extract answer letter if MCQ
+      let correctLetter = '';
+      if (opts.length > 0) {
+        const m = a.match(/^([A-E])\b/);
+        if (m) correctLetter = m[1];
+      }
+      const uid = sourceId + '__' + category.replace(/[^a-zA-Z0-9\u00C0-\u1EF9]/g, '').slice(0, 12) + '__' + num + '__' + items.length;
+      const srcMeta = SOURCES.find(s => s.id === sourceId);
+      const item = {
+        uid, sourceId, sourceName: srcMeta ? srcMeta.short : sourceId,
+        category, num, level, q, a, opts, correctLetter, flag, isDup
+      };
+      item.searchBlob = normText([item.sourceName, item.category, 'q' + item.num, item.num, item.level, item.q, item.a, item.opts.join(' '), item.flag].join(' '));
+      items.push(item);
+    }
+    return items;
+  }
+
+  const ALL_ITEMS = [
+    ...parseBlock('phanve2021'),
+    ...parseBlock('sotay2025'),
+    ...parseBlock('slide2023'),
+    ...parseBlock('danhmuc2024')
+  ];
+
+  // State
+  const defaultState = {
+    progress: {},   // uid -> 'new' | 'review' | 'known'
+    stars: {},      // uid -> true
+    checklist: {},  // idx -> true
+    theme: 'light',
+    quizHistory: [] // {date, score, total, source, mode}
+  };
+  let store = loadStore();
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(defaultState));
+      const parsed = JSON.parse(raw);
+      return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+    } catch (e) {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+  }
+  function saveStore() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  function getStatus(uid) { return store.progress[uid] || 'new'; }
+  function setStatus(uid, st) {
+    if (st === 'new') delete store.progress[uid];
+    else store.progress[uid] = st;
+    saveStore();
+    updateHeaderStats();
+  }
+  function toggleStar(uid) {
+    if (store.stars[uid]) delete store.stars[uid];
+    else store.stars[uid] = true;
+    saveStore();
+  }
+
+  // Filter state
+  let activeTab = 'flashcard';
+  let filter = {
+    source: 'all',
+    cat: 'all',
+    status: 'all',
+    pvLevel: 'all',
+    search: '',
+    hideDup: false,
+    onlyFlag: false
+  };
+  let filtered = [];
+  let fcIndex = 0;
+  let fcShowAns = false;
+  let fcOrder = []; // indices into filtered
+  let fcShuffled = false;
+  let listPage = 1;
+  const LIST_PER_PAGE = 50;
+  let listExpanded = {}; // uid -> bool
+
+  // Quiz state
+  let quiz = {
+    active: false,
+    finished: false,
+    countChoice: '20',
+    shuffle: true,
+    openMode: 'self', // 'self' | 'mcq'
+    items: [],        // {item, choices:[{label,text,correct}], answered, chosen, isCorrect, selfDone}
+    idx: 0,
+    score: 0,
+    wrongOnly: false
+  };
+
+  // DOM refs
+  const selSource = document.getElementById('selSource');
+  const selCat = document.getElementById('selCat');
+  const selStatus = document.getElementById('selStatus');
+  const inpSearch = document.getElementById('inpSearch');
+  const pvLevelWrap = document.getElementById('pvLevelWrap');
+  const chkHideDup = document.getElementById('chkHideDup');
+  const chkOnlyFlag = document.getElementById('chkOnlyFlag');
+
+  function countBySource(id) {
+    return id === 'all' ? ALL_ITEMS.length : ALL_ITEMS.filter(x => x.sourceId === id).length;
+  }
+
+  function populateSources() {
+    selSource.innerHTML = SOURCES.map(s =>
+      `<option value="${s.id}">${esc(s.name)} (${countBySource(s.id)})</option>`
+    ).join('');
+  }
+
+  function populateCats() {
+    const base = filter.source === 'all' ? ALL_ITEMS : ALL_ITEMS.filter(x => x.sourceId === filter.source);
+    const map = new Map();
+    base.forEach(x => map.set(x.category, (map.get(x.category) || 0) + 1));
+    let html = `<option value="all">Tất cả chuyên đề (${base.length})</option>`;
+    for (const [cat, cnt] of map.entries()) {
+      html += `<option value="${esc(cat)}">${esc(cat)} (${cnt})</option>`;
+    }
+    selCat.innerHTML = html;
+    if (!map.has(filter.cat)) filter.cat = 'all';
+    selCat.value = filter.cat;
+  }
+
+  function applyFilters() {
+    const qNorm = normText(filter.search.trim());
+    filtered = ALL_ITEMS.filter(x => {
+      if (filter.source !== 'all' && x.sourceId !== filter.source) return false;
+      if (filter.source === 'phanve2021' && filter.pvLevel !== 'all' && x.level !== filter.pvLevel) return false;
+      if (filter.cat !== 'all' && x.category !== filter.cat) return false;
+      if (filter.hideDup && x.isDup) return false;
+      if (filter.onlyFlag && !x.flag) return false;
+      if (filter.status === 'starred') {
+        if (!store.stars[x.uid]) return false;
+      } else if (filter.status !== 'all') {
+        if (getStatus(x.uid) !== filter.status) return false;
+      }
+      if (qNorm && !x.searchBlob.includes(qNorm)) return false;
+      return true;
+    });
+
+    pvLevelWrap.classList.toggle('hidden', filter.source !== 'phanve2021');
+    if (filter.source === 'phanve2021') {
+      const pvAll = ALL_ITEMS.filter(x => x.sourceId === 'phanve2021');
+      const clCnt = pvAll.filter(x => x.level === 'CL').length;
+      const mrCnt = pvAll.filter(x => x.level === 'MR').length;
+      pvLevelWrap.querySelector('[data-pvlevel="all"]').textContent = `Tất cả (${pvAll.length})`;
+      pvLevelWrap.querySelector('[data-pvlevel="CL"]').textContent = `Cốt lõi [CL] (${clCnt})`;
+      pvLevelWrap.querySelector('[data-pvlevel="MR"]').textContent = `Mở rộng [MR] (${mrCnt})`;
+    }
+
+    document.getElementById('filteredCount').textContent = filtered.length;
+    document.getElementById('totalCount').textContent = ALL_ITEMS.length;
+
+    fcOrder = filtered.map((_, i) => i);
+    fcShuffled = false;
+    fcIndex = 0;
+    fcShowAns = false;
+    listPage = 1;
+    renderActiveTab();
+  }
+
+  function updateHeaderStats() {
+    const total = ALL_ITEMS.length;
+    let known = 0;
+    for (const x of ALL_ITEMS) if (getStatus(x.uid) === 'known') known++;
+    const pct = total ? Math.round((known / total) * 100) : 0;
+    document.getElementById('hdrProgressText').textContent = `${known} / ${total} (${pct}%)`;
+    document.getElementById('hdrProgressBar').style.width = pct + '%';
+
+    const cPv = countBySource('phanve2021');
+    const cSt = countBySource('sotay2025');
+    const cSl = countBySource('slide2023');
+    const cDm = countBySource('danhmuc2024');
+    document.getElementById('headerSub').textContent =
+      `Offline · ${total} mục (PV:${cPv} · ST:${cSt} · DM:${cDm} · SL:${cSl})`;
+  }
+
+  function badgesHtml(item) {
+    let h = `<div class="badges">`;
+    h += `<span class="badge b-source">${esc(item.sourceName)}</span>`;
+    h += `<span class="badge b-cat">${esc(item.category)}</span>`;
+    h += `<span class="badge b-id">Câu ${item.num}</span>`;
+    if (item.level === 'CL') h += `<span class="badge b-cl">[CL] Cốt lõi</span>`;
+    if (item.level === 'MR') h += `<span class="badge b-mr">[MR] Mở rộng</span>`;
+    if (item.isDup) h += `<span class="badge b-dup">⚠ Trùng lặp</span>`;
+    else if (item.flag) h += `<span class="badge b-flag">⚠ Lưu ý đối chiếu</span>`;
+    h += `</div>`;
+    return h;
+  }
+
+  // ---------- TAB 1: FLASHCARD ----------
+  function renderFlashcard() {
+    const root = document.getElementById('tab-flashcard');
+    if (!filtered.length) {
+      root.innerHTML = `<div class="empty-state">Không có mục nào khớp bộ lọc hiện tại. Hãy thử xóa bộ lọc hoặc đổi từ khóa tìm kiếm.</div>`;
+      return;
+    }
+    if (fcIndex >= fcOrder.length) fcIndex = fcOrder.length - 1;
+    if (fcIndex < 0) fcIndex = 0;
+    const item = filtered[fcOrder[fcIndex]];
+    const st = getStatus(item.uid);
+    const starred = !!store.stars[item.uid];
+
+    let optsHtml = '';
+    if (item.opts.length) {
+      optsHtml = `<div class="fc-options">` + item.opts.map(o => {
+        const letter = o.charAt(0);
+        const isCorr = fcShowAns && item.correctLetter === letter;
+        return `<div class="fc-opt ${isCorr ? 'correct' : ''}">${esc(o)}</div>`;
+      }).join('') + `</div>`;
+    }
+
+    root.innerHTML = `
+      <div class="fc-wrap">
+        <div class="fc-topbar">
+          <div class="fc-counter">Thẻ ${fcIndex + 1} / ${filtered.length} ${fcShuffled ? '<span class="badge b-source">Đã trộn</span>' : ''}</div>
+          <div class="fc-jump">
+            <button class="btn btn-sm" id="fcShuffle">${fcShuffled ? '↺ Reset thứ tự' : '🔀 Trộn thứ tự'}</button>
+            <input type="number" id="fcJumpInput" min="1" max="${filtered.length}" value="${fcIndex + 1}" aria-label="Nhảy tới câu">
+            <button class="btn btn-sm" id="fcJumpBtn">Đi</button>
+          </div>
+        </div>
+        <div class="flashcard">
+          <div>
+            <div class="fc-head">
+              ${badgesHtml(item)}
+              <button class="star-btn ${starred ? 'starred' : ''}" id="fcStar" title="Gắn sao (phím S)">${starred ? '★' : '☆'}</button>
+            </div>
+            <div class="fc-question" id="fcQuestionClick" title="Bấm để hiện/ẩn đáp án">${esc(item.q)}</div>
+            ${optsHtml}
+          </div>
+          <div>
+            ${fcShowAns ? `
+              <div class="fc-answer-box">
+                <div class="ans-label">Đáp án</div>
+                <div>${esc(item.a)}</div>
+              </div>
+              ${item.flag ? `<div class="fc-flag-box" style="margin-top:8px"><strong>⚠ Lưu ý đối chiếu:</strong> ${esc(item.flag)}</div>` : ''}
+            ` : `
+              ${item.flag ? `<div class="fc-flag-box"><strong>⚠ Có lưu ý đối chiếu / mâu thuẫn</strong> (xem chi tiết khi hiện đáp án)</div>` : ''}
+            `}
+          </div>
+        </div>
+        <div class="fc-actions">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn" id="fcPrev" ${fcIndex === 0 ? 'disabled' : ''}>← Câu trước</button>
+            <button class="btn btn-primary" id="fcToggleAns">${fcShowAns ? '🙈 Ẩn đáp án' : '👁️ Hiện đáp án'}</button>
+            <button class="btn" id="fcNext" ${fcIndex >= filtered.length - 1 ? 'disabled' : ''}>Câu tiếp →</button>
+          </div>
+          <div class="status-btns">
+            <button class="status-btn s-new ${st === 'new' ? 'active' : ''}" data-st="new">Chưa học</button>
+            <button class="status-btn s-review ${st === 'review' ? 'active' : ''}" data-st="review">Cần ôn lại</button>
+            <button class="status-btn s-known ${st === 'known' ? 'active' : ''}" data-st="known">✓ Đã thuộc</button>
+          </div>
+        </div>
+        <div class="shortcuts-hint">
+          Phím tắt: <kbd>←</kbd> Trước · <kbd>→</kbd> Tiếp · <kbd>Space</kbd> Hiện/Ẩn đáp án · <kbd>1</kbd> Chưa học · <kbd>2</kbd> Cần ôn · <kbd>3</kbd> Đã thuộc · <kbd>S</kbd> Gắn sao
+        </div>
+      </div>
+    `;
+
+    document.getElementById('fcPrev').onclick = () => { if (fcIndex > 0) { fcIndex--; fcShowAns = false; renderFlashcard(); } };
+    document.getElementById('fcNext').onclick = () => { if (fcIndex < filtered.length - 1) { fcIndex++; fcShowAns = false; renderFlashcard(); } };
+    const tog = () => { fcShowAns = !fcShowAns; renderFlashcard(); };
+    document.getElementById('fcToggleAns').onclick = tog;
+    document.getElementById('fcQuestionClick').onclick = tog;
+    document.getElementById('fcStar').onclick = () => { toggleStar(item.uid); renderFlashcard(); };
+    document.getElementById('fcShuffle').onclick = () => {
+      if (fcShuffled) {
+        fcOrder = filtered.map((_, i) => i);
+        fcShuffled = false;
+      } else {
+        fcOrder = filtered.map((_, i) => i);
+        for (let i = fcOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+        }
+        fcShuffled = true;
+      }
+      fcIndex = 0; fcShowAns = false; renderFlashcard();
+    };
+    document.getElementById('fcJumpBtn').onclick = () => {
+      const v = parseInt(document.getElementById('fcJumpInput').value, 10);
+      if (!isNaN(v) && v >= 1 && v <= filtered.length) {
+        fcIndex = v - 1; fcShowAns = false; renderFlashcard();
+      }
+    };
+    root.querySelectorAll('.status-btn').forEach(btn => {
+      btn.onclick = () => { setStatus(item.uid, btn.dataset.st); renderFlashcard(); };
+    });
+  }
+
+  // ---------- TAB 2: QUIZ ----------
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function buildQuizItems(pool) {
+    return pool.map(item => {
+      if (item.opts.length && item.correctLetter) {
+        const choices = item.opts.map(o => {
+          const letter = o.charAt(0);
+          return { label: letter, text: o.replace(/^[A-E]\.\s*/, ''), correct: letter === item.correctLetter };
+        });
+        return { item, type: 'mcq', choices, answered: false, chosen: null, isCorrect: false };
+      }
+      if (quiz.openMode === 'self') {
+        return { item, type: 'self', choices: [], answered: false, revealed: false, isCorrect: false };
+      }
+      // Auto 4-option matching from same category/source
+      const normAns = normText(item.a);
+      let candidates = ALL_ITEMS.filter(x => x.uid !== item.uid && x.category === item.category && x.a && normText(x.a) !== normAns && !x.a.startsWith('(Chưa có đáp án'));
+      if (candidates.length < 3) {
+        candidates = ALL_ITEMS.filter(x => x.uid !== item.uid && x.sourceId === item.sourceId && x.a && normText(x.a) !== normAns && !x.a.startsWith('(Chưa có đáp án'));
+      }
+      const seen = new Set([normAns]);
+      const distractors = [];
+      for (const c of shuffleArr(candidates)) {
+        const na = normText(c.a);
+        if (!seen.has(na)) {
+          seen.add(na);
+          distractors.push(c.a);
+          if (distractors.length === 3) break;
+        }
+      }
+      if (distractors.length < 3) {
+        return { item, type: 'self', choices: [], answered: false, revealed: false, isCorrect: false };
+      }
+      const rawChoices = shuffleArr([
+        { text: item.a, correct: true },
+        ...distractors.map(d => ({ text: d, correct: false }))
+      ]);
+      const letters = ['A', 'B', 'C', 'D'];
+      const choices = rawChoices.map((c, idx) => ({ label: letters[idx], text: c.text, correct: c.correct }));
+      return { item, type: 'mcq', choices, answered: false, chosen: null, isCorrect: false };
+    });
+  }
+
+  function startQuiz(customPool) {
+    let base = customPool || filtered.slice();
+    if (!base.length) return;
+    if (quiz.shuffle && !customPool) base = shuffleArr(base);
+    if (!customPool && quiz.countChoice !== 'all') {
+      base = base.slice(0, parseInt(quiz.countChoice, 10));
+    }
+    quiz.items = buildQuizItems(base);
+    quiz.active = true;
+    quiz.finished = false;
+    quiz.idx = 0;
+    quiz.score = 0;
+    quiz.wrongOnly = !!customPool;
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const root = document.getElementById('tab-quiz');
+    if (!quiz.active) {
+      const last = store.quizHistory.slice(-5).reverse();
+      root.innerHTML = `
+        <div class="quiz-panel">
+          <h2 style="margin:0 0 6px;color:var(--primary)">Thiết lập bài Trắc nghiệm (Quiz)</h2>
+          <p style="margin:0;color:var(--text-muted);font-size:13.5px">
+            Lấy câu hỏi từ bộ lọc hiện tại: <strong>${filtered.length}</strong> mục.
+          </p>
+          <div class="quiz-setup-grid">
+            <div>
+              <label class="filter-label">Số lượng câu</label>
+              <select id="qCount">
+                <option value="10" ${quiz.countChoice === '10' ? 'selected' : ''}>10 câu</option>
+                <option value="20" ${quiz.countChoice === '20' ? 'selected' : ''}>20 câu</option>
+                <option value="50" ${quiz.countChoice === '50' ? 'selected' : ''}>50 câu</option>
+                <option value="all" ${quiz.countChoice === 'all' ? 'selected' : ''}>Tất cả (${filtered.length})</option>
+              </select>
+            </div>
+            <div>
+              <label class="filter-label">Với câu tự luận / ngắn</label>
+              <select id="qOpenMode">
+                <option value="self" ${quiz.openMode === 'self' ? 'selected' : ''}>Tự chấm Đúng / Sai</option>
+                <option value="mcq" ${quiz.openMode === 'mcq' ? 'selected' : ''}>Ghép 4 lựa chọn tự động</option>
+              </select>
+            </div>
+          </div>
+          <label class="toggle-label" style="margin-bottom:14px">
+            <input type="checkbox" id="qShuffle" ${quiz.shuffle ? 'checked' : ''}>
+            Trộn ngẫu nhiên thứ tự câu hỏi
+          </label>
+          <div>
+            <button class="btn btn-primary" id="qStart" ${filtered.length ? '' : 'disabled'}>▶ Bắt đầu làm bài</button>
+          </div>
+          ${last.length ? `
+            <div style="margin-top:18px;padding-top:12px;border-top:1px dashed var(--border)">
+              <div class="filter-label" style="margin-bottom:6px">Lịch sử làm bài gần đây</div>
+              ${last.map(h => `<div style="font-size:13px;color:var(--text-muted);margin-bottom:3px">• ${esc(h.date)} — <strong>${h.score}/${h.total}</strong> (${Math.round(h.score / h.total * 100)}%) · ${esc(h.source)}</div>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+      document.getElementById('qCount').onchange = e => { quiz.countChoice = e.target.value; };
+      document.getElementById('qOpenMode').onchange = e => { quiz.openMode = e.target.value; };
+      document.getElementById('qShuffle').onchange = e => { quiz.shuffle = e.target.checked; };
+      document.getElementById('qStart').onclick = () => startQuiz();
+      return;
+    }
+
+    if (quiz.finished) {
+      const total = quiz.items.length;
+      const pct = Math.round((quiz.score / total) * 100);
+      const wrongs = quiz.items.filter(x => !x.isCorrect).map(x => x.item);
+      root.innerHTML = `
+        <div class="quiz-panel" style="text-align:center">
+          <h2 style="margin:0 0 8px;color:var(--primary)">Hoàn thành bài kiểm tra!</h2>
+          <div style="font-size:44px;font-weight:800;color:${pct >= 80 ? 'var(--success)' : pct >= 50 ? 'var(--warn)' : 'var(--danger)'}">${quiz.score} / ${total}</div>
+          <div style="font-size:16px;color:var(--text-muted);margin-bottom:18px">Đạt tỷ lệ đúng <strong>${pct}%</strong> · Sai/Chưa nhớ: <strong>${wrongs.length}</strong> câu</div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+            ${wrongs.length ? `<button class="btn btn-warn" id="qRetryWrong">↻ Làm lại ${wrongs.length} câu sai</button>` : ''}
+            <button class="btn btn-primary" id="qNew">Làm bài mới</button>
+          </div>
+        </div>
+      `;
+      const rw = document.getElementById('qRetryWrong');
+      if (rw) rw.onclick = () => startQuiz(wrongs);
+      document.getElementById('qNew').onclick = () => { quiz.active = false; renderQuiz(); };
+      return;
+    }
+
+    const qObj = quiz.items[quiz.idx];
+    const item = qObj.item;
+    const pct = Math.round(((quiz.idx + (qObj.answered ? 1 : 0)) / quiz.items.length) * 100);
+
+    let bodyHtml = '';
+    if (qObj.type === 'mcq') {
+      bodyHtml = qObj.choices.map((c, ci) => {
+        let cls = 'quiz-option';
+        if (qObj.answered) {
+          if (c.correct) cls += (qObj.chosen === ci ? ' selected-correct' : ' reveal-correct');
+          else if (qObj.chosen === ci) cls += ' selected-wrong';
+        }
+        return `<button class="${cls}" data-ci="${ci}" ${qObj.answered ? 'disabled' : ''}><strong>${c.label}.</strong> ${esc(c.text)}</button>`;
+      }).join('');
+    } else {
+      if (!qObj.revealed) {
+        bodyHtml = `<button class="btn btn-accent" id="qReveal">👁️ Hiện đáp án để tự chấm</button>`;
+      } else {
+        bodyHtml = `
+          <div class="fc-answer-box" style="margin-bottom:12px">
+            <div class="ans-label">Đáp án tham chiếu</div>
+            <div>${esc(item.a)}</div>
+          </div>
+          ${!qObj.answered ? `
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-success" id="qSelfOk">✓ Tôi nhớ đúng</button>
+              <button class="btn btn-danger" id="qSelfNo">✗ Tôi chưa nhớ</button>
+            </div>
+          ` : ''}
+        `;
+      }
+    }
+
+    let feedbackHtml = '';
+    if (qObj.answered) {
+      feedbackHtml = `
+        <div style="margin-top:12px;padding:10px 13px;border-radius:var(--radius-sm);background:${qObj.isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)'};color:${qObj.isCorrect ? 'var(--success)' : 'var(--danger)'};font-weight:700">
+          ${qObj.isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
+        </div>
+        <div class="fc-answer-box" style="margin-top:8px">
+          <div class="ans-label">Đáp án gốc</div>
+          <div>${esc(item.a)}</div>
+        </div>
+        ${item.flag ? `<div class="fc-flag-box" style="margin-top:8px"><strong>⚠ Lưu ý đối chiếu:</strong> ${esc(item.flag)}</div>` : ''}
+      `;
+    }
+
+    root.innerHTML = `
+      <div class="quiz-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <strong>Câu ${quiz.idx + 1} / ${quiz.items.length}</strong>
+          <div style="font-size:13.5px;font-weight:700;color:var(--primary)">Điểm hiện tại: ${quiz.score} / ${quiz.idx + (qObj.answered ? 1 : 0)}</div>
+          <button class="btn btn-sm" id="qQuit">✕ Thoát</button>
+        </div>
+        <div class="quiz-prog"><div style="width:${pct}%"></div></div>
+        ${badgesHtml(item)}
+        <div class="fc-question" style="margin:12px 0 14px;cursor:default">${esc(item.q)}</div>
+        ${bodyHtml}
+        ${feedbackHtml}
+        ${qObj.answered ? `
+          <div style="margin-top:14px;text-align:right">
+            <button class="btn btn-primary" id="qNext">${quiz.idx < quiz.items.length - 1 ? 'Câu tiếp →' : 'Xem tổng kết →'}</button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    document.getElementById('qQuit').onclick = () => { quiz.active = false; renderQuiz(); };
+    const rev = document.getElementById('qReveal');
+    if (rev) rev.onclick = () => { qObj.revealed = true; renderQuiz(); };
+    const sOk = document.getElementById('qSelfOk');
+    if (sOk) sOk.onclick = () => {
+      qObj.answered = true; qObj.isCorrect = true; quiz.score++;
+      setStatus(item.uid, 'known'); renderQuiz();
+    };
+    const sNo = document.getElementById('qSelfNo');
+    if (sNo) sNo.onclick = () => {
+      qObj.answered = true; qObj.isCorrect = false;
+      setStatus(item.uid, 'review'); renderQuiz();
+    };
+    root.querySelectorAll('.quiz-option').forEach(btn => {
+      btn.onclick = () => {
+        const ci = parseInt(btn.dataset.ci, 10);
+        qObj.chosen = ci;
+        qObj.answered = true;
+        qObj.isCorrect = !!qObj.choices[ci].correct;
+        if (qObj.isCorrect) { quiz.score++; setStatus(item.uid, 'known'); }
+        else { setStatus(item.uid, 'review'); }
+        renderQuiz();
+      };
+    });
+    const nxt = document.getElementById('qNext');
+    if (nxt) nxt.onclick = () => {
+      if (quiz.idx < quiz.items.length - 1) { quiz.idx++; renderQuiz(); }
+      else {
+        quiz.finished = true;
+        store.quizHistory.push({
+          date: new Date().toLocaleString('vi-VN'),
+          score: quiz.score,
+          total: quiz.items.length,
+          source: quiz.wrongOnly ? 'Làm lại câu sai' : (SOURCES.find(s => s.id === filter.source)?.name || 'Tất cả')
+        });
+        if (store.quizHistory.length > 20) store.quizHistory = store.quizHistory.slice(-20);
+        saveStore();
+        renderQuiz();
+      }
+    };
+  }
+
+  // ---------- TAB 3: LIST ----------
+  function renderList() {
+    const root = document.getElementById('tab-list');
+    if (!filtered.length) {
+      root.innerHTML = `<div class="empty-state">Không có mục nào khớp bộ lọc hiện tại.</div>`;
+      return;
+    }
+    const totalPages = Math.ceil(filtered.length / LIST_PER_PAGE);
+    if (listPage > totalPages) listPage = totalPages;
+    const start = (listPage - 1) * LIST_PER_PAGE;
+    const pageItems = filtered.slice(start, start + LIST_PER_PAGE);
+
+    let html = `
+      <div class="list-toolbar">
+        <div style="font-size:13.5px;color:var(--text-muted)">
+          Trang <strong>${listPage}/${totalPages}</strong> (${start + 1}–${Math.min(start + LIST_PER_PAGE, filtered.length)} / ${filtered.length} mục)
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-sm" id="listShowAll">👁️ Hiện tất cả đáp án trang này</button>
+          <button class="btn btn-sm" id="listHideAll">🙈 Ẩn tất cả</button>
+          <button class="btn btn-sm btn-accent" id="btnExportCsv">⬇ Xuất CSV (lọc hiện tại)</button>
+          <button class="btn btn-sm" id="btnPrint">🖨️ In bộ câu đang lọc</button>
+        </div>
+      </div>
+    `;
+
+    for (const item of pageItems) {
+      const open = !!listExpanded[item.uid];
+      const st = getStatus(item.uid);
+      const starred = !!store.stars[item.uid];
+      html += `
+        <div class="list-item">
+          <div class="list-item-head" data-toggle="${item.uid}">
+            <div style="flex:1">
+              ${badgesHtml(item)}
+              <div class="list-q">${esc(item.q)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0" class="no-print">
+              <button class="star-btn ${starred ? 'starred' : ''}" style="font-size:18px" data-star="${item.uid}" title="Gắn sao">${starred ? '★' : '☆'}</button>
+              <select class="btn-sm" data-stsel="${item.uid}" style="width:auto;padding:3px 6px;font-size:12px">
+                <option value="new" ${st === 'new' ? 'selected' : ''}>Chưa học</option>
+                <option value="review" ${st === 'review' ? 'selected' : ''}>Cần ôn</option>
+                <option value="known" ${st === 'known' ? 'selected' : ''}>Đã thuộc</option>
+              </select>
+            </div>
+          </div>
+          ${item.opts.length ? `<div style="margin-top:6px;font-size:13px;color:var(--text-muted)">${item.opts.map(o => esc(o)).join(' · ')}</div>` : ''}
+          <div class="list-a ${open ? '' : 'hidden'}">
+            <strong>Đáp án:</strong> ${esc(item.a)}
+            ${item.flag ? `<div style="margin-top:5px;color:var(--warn);font-size:12.5px"><strong>⚠ Lưu ý:</strong> ${esc(item.flag)}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    html += `
+      <div class="pagination">
+        <button class="btn btn-sm" id="pgPrev" ${listPage <= 1 ? 'disabled' : ''}>← Trước</button>
+        <span style="font-size:13px;font-weight:600">Trang ${listPage} / ${totalPages}</span>
+        <button class="btn btn-sm" id="pgNext" ${listPage >= totalPages ? 'disabled' : ''}>Sau →</button>
+      </div>
+    `;
+    root.innerHTML = html;
+
+    document.getElementById('listShowAll').onclick = () => {
+      pageItems.forEach(x => { listExpanded[x.uid] = true; });
+      renderList();
+    };
+    document.getElementById('listHideAll').onclick = () => {
+      pageItems.forEach(x => { delete listExpanded[x.uid]; });
+      renderList();
+    };
+    document.getElementById('btnExportCsv').onclick = exportCsv;
+    document.getElementById('btnPrint').onclick = () => window.print();
+    document.getElementById('pgPrev').onclick = () => { if (listPage > 1) { listPage--; renderList(); window.scrollTo(0, 0); } };
+    document.getElementById('pgNext').onclick = () => { if (listPage < totalPages) { listPage++; renderList(); window.scrollTo(0, 0); } };
+
+    root.querySelectorAll('[data-toggle]').forEach(el => {
+      el.onclick = (e) => {
+        if (e.target.closest('button, select')) return;
+        const uid = el.dataset.toggle;
+        if (listExpanded[uid]) delete listExpanded[uid];
+        else listExpanded[uid] = true;
+        renderList();
+      };
+    });
+    root.querySelectorAll('[data-star]').forEach(btn => {
+      btn.onclick = (e) => { e.stopPropagation(); toggleStar(btn.dataset.star); renderList(); };
+    });
+    root.querySelectorAll('[data-stsel]').forEach(sel => {
+      sel.onclick = e => e.stopPropagation();
+      sel.onchange = () => { setStatus(sel.dataset.stsel, sel.value); };
+    });
+  }
+
+  // ---------- TAB 4: OVERVIEW ----------
+  function renderOverview() {
+    const root = document.getElementById('tab-overview');
+    const total = ALL_ITEMS.length;
+    let known = 0, review = 0, starred = 0;
+    ALL_ITEMS.forEach(x => {
+      const st = getStatus(x.uid);
+      if (st === 'known') known++;
+      else if (st === 'review') review++;
+      if (store.stars[x.uid]) starred++;
+    });
+
+    const sourceBars = SOURCES.filter(s => s.id !== 'all').map(s => {
+      const items = ALL_ITEMS.filter(x => x.sourceId === s.id);
+      const k = items.filter(x => getStatus(x.uid) === 'known').length;
+      const r = items.filter(x => getStatus(x.uid) === 'review').length;
+      const kp = items.length ? (k / items.length) * 100 : 0;
+      const rp = items.length ? (r / items.length) * 100 : 0;
+      return `
+        <div class="bar-row">
+          <div class="bar-meta"><strong>${esc(s.name)}</strong><span>${k} thuộc · ${r} cần ôn / ${items.length} mục (${Math.round(kp)}%)</span></div>
+          <div class="bar-track"><div class="bar-known" style="width:${kp}%"></div><div class="bar-review" style="width:${rp}%"></div></div>
+        </div>
+      `;
+    }).join('');
+
+    const catMap = new Map();
+    ALL_ITEMS.forEach(x => {
+      const key = `${x.sourceName} — ${x.category}`;
+      if (!catMap.has(key)) catMap.set(key, []);
+      catMap.get(key).push(x);
+    });
+    let catBars = '';
+    for (const [label, items] of catMap.entries()) {
+      const k = items.filter(x => getStatus(x.uid) === 'known').length;
+      const r = items.filter(x => getStatus(x.uid) === 'review').length;
+      const kp = items.length ? (k / items.length) * 100 : 0;
+      const rp = items.length ? (r / items.length) * 100 : 0;
+      catBars += `
+        <div class="bar-row">
+          <div class="bar-meta"><span>${esc(label)}</span><span>${k}/${items.length} (${Math.round(kp)}%)</span></div>
+          <div class="bar-track"><div class="bar-known" style="width:${kp}%"></div><div class="bar-review" style="width:${rp}%"></div></div>
+        </div>
+      `;
+    }
+
+    const checklistHtml = CHECKLIST_2024.map((txt, i) => {
+      const done = !!store.checklist[i];
+      return `<label class="checklist-item ${done ? 'done' : ''}"><input type="checkbox" data-chk="${i}" ${done ? 'checked' : ''}><span>${i + 1}. ${esc(txt)}</span></label>`;
+    }).join('');
+
+    const auditRows = AUDIT_NOTES.map(a =>
+      `<tr><td><strong>${esc(a.group)}</strong></td><td>${esc(a.src)}</td><td>${esc(a.detail)}</td></tr>`
+    ).join('');
+
+    root.innerHTML = `
+      <div class="ov-grid">
+        <div class="stat-card"><div class="stat-val">${total}</div><div class="stat-lbl">Tổng số mục câu hỏi (thực tế)</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success)">${known}</div><div class="stat-lbl">Đã thuộc (${Math.round(known / total * 100)}%)</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--warn)">${review}</div><div class="stat-lbl">Cần ôn lại</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--star)">${starred}</div><div class="stat-lbl">Đã gắn sao ★</div></div>
+      </div>
+
+      <div class="section-card">
+        <h2>Tiến độ theo từng Nguồn tài liệu</h2>
+        ${sourceBars}
+      </div>
+
+      <div class="section-card">
+        <h2>Tiến độ theo từng Chuyên đề / Nhóm</h2>
+        ${catBars}
+      </div>
+
+      <div class="section-card">
+        <h2>8 Lưu ý quan trọng đi kèm (Mục E – Danh mục 2024)</h2>
+        ${checklistHtml}
+      </div>
+
+      <div class="section-card" style="overflow-x:auto">
+        <h2>Bảng rà soát trùng lặp, mâu thuẫn &amp; lỗi in ấn gốc (4 nguồn)</h2>
+        <table class="audit-table">
+          <thead><tr><th style="width:160px">Nhóm vấn đề</th><th style="width:240px">Nguồn / Vị trí</th><th>Chi tiết đối chiếu</th></tr></thead>
+          <tbody>${auditRows}</tbody>
+        </table>
+      </div>
+
+      <div class="section-card">
+        <h2>Quản lý dữ liệu tiến độ (localStorage: <code>${STORAGE_KEY}</code>)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="ovExportJson">⬇ Xuất sao lưu JSON</button>
+          <button class="btn" id="ovImportJson">⬆ Nhập khôi phục JSON</button>
+          <button class="btn btn-danger" id="ovResetAll">🗑 Xóa toàn bộ tiến độ</button>
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll('[data-chk]').forEach(cb => {
+      cb.onchange = () => {
+        const i = cb.dataset.chk;
+        if (cb.checked) store.checklist[i] = true;
+        else delete store.checklist[i];
+        saveStore();
+        renderOverview();
+      };
+    });
+    document.getElementById('ovExportJson').onclick = exportJson;
+    document.getElementById('ovImportJson').onclick = () => document.getElementById('importFileInput').click();
+    document.getElementById('ovResetAll').onclick = () => {
+      if (confirm('Bạn có chắc muốn xóa toàn bộ tiến độ học tập, gắn sao, checklist và lịch sử làm bài?')) {
+        store = JSON.parse(JSON.stringify(defaultState));
+        store.theme = document.documentElement.getAttribute('data-theme') || 'light';
+        saveStore();
+        updateHeaderStats();
+        renderOverview();
+      }
+    };
+  }
+
+  // ---------- EXPORT / IMPORT ----------
+  function exportJson() {
+    const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cih_qlcl_atnb_phanve_backup_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportCsv() {
+    const header = ['Nguon', 'Chuyen_de', 'So_cau', 'Muc_do', 'Cau_hoi', 'Phuong_an', 'Dap_an', 'Luu_y', 'Trang_thai', 'Gan_sao'];
+    const csvCell = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+    const rows = [header.map(csvCell).join(',')];
+    for (const x of filtered) {
+      rows.push([
+        x.sourceName, x.category, x.num, x.level, x.q,
+        x.opts.join(' | '), x.a, x.flag, getStatus(x.uid), store.stars[x.uid] ? 'Co' : ''
+      ].map(csvCell).join(','));
+    }
+    const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cih_ontap_${filter.source}_${filtered.length}cau.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById('importFileInput').onchange = (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result));
+        if (typeof data !== 'object' || !data) throw new Error('Invalid');
+        store = Object.assign(JSON.parse(JSON.stringify(defaultState)), data);
+        saveStore();
+        applyTheme(store.theme);
+        updateHeaderStats();
+        renderActiveTab();
+        alert('Đã nhập dữ liệu tiến độ thành công!');
+      } catch (err) {
+        alert('Tệp JSON không hợp lệ.');
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(f);
+  };
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    document.getElementById('btnTheme').textContent = t === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+  }
+
+  function renderActiveTab() {
+    ['flashcard', 'quiz', 'list', 'overview'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('hidden', t !== activeTab);
+    });
+    document.getElementById('filterCard').classList.toggle('hidden', activeTab === 'overview');
+    if (activeTab === 'flashcard') renderFlashcard();
+    else if (activeTab === 'quiz') renderQuiz();
+    else if (activeTab === 'list') renderList();
+    else if (activeTab === 'overview') renderOverview();
+  }
+
+  // Event bindings
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeTab = btn.dataset.tab;
+      renderActiveTab();
+    };
+  });
+
+  selSource.onchange = () => {
+    filter.source = selSource.value;
+    filter.cat = 'all';
+    if (filter.source !== 'phanve2021') {
+      filter.pvLevel = 'all';
+      pvLevelWrap.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.pvlevel === 'all'));
+    }
+    populateCats();
+    applyFilters();
+  };
+  selCat.onchange = () => { filter.cat = selCat.value; applyFilters(); };
+  selStatus.onchange = () => { filter.status = selStatus.value; applyFilters(); };
+  inpSearch.oninput = () => { filter.search = inpSearch.value; applyFilters(); };
+  chkHideDup.onchange = () => { filter.hideDup = chkHideDup.checked; applyFilters(); };
+  chkOnlyFlag.onchange = () => { filter.onlyFlag = chkOnlyFlag.checked; applyFilters(); };
+
+  pvLevelWrap.querySelectorAll('.chip').forEach(btn => {
+    btn.onclick = () => {
+      pvLevelWrap.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      filter.pvLevel = btn.dataset.pvlevel;
+      applyFilters();
+    };
+  });
+
+  document.getElementById('btnResetFilters').onclick = () => {
+    filter = { source: 'all', cat: 'all', status: 'all', pvLevel: 'all', search: '', hideDup: false, onlyFlag: false };
+    selSource.value = 'all';
+    selStatus.value = 'all';
+    inpSearch.value = '';
+    chkHideDup.checked = false;
+    chkOnlyFlag.checked = false;
+    pvLevelWrap.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.pvlevel === 'all'));
+    populateCats();
+    applyFilters();
+  };
+
+  document.getElementById('btnTheme').onclick = () => {
+    store.theme = store.theme === 'dark' ? 'light' : 'dark';
+    saveStore();
+    applyTheme(store.theme);
+  };
+  document.getElementById('btnExportJsonTop').onclick = exportJson;
+  document.getElementById('btnImportJsonTop').onclick = () => document.getElementById('importFileInput').click();
+
+  // Keyboard shortcuts for Flashcard
+  document.addEventListener('keydown', e => {
+    if (activeTab !== 'flashcard') return;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    if (!filtered.length) return;
+    const item = filtered[fcOrder[fcIndex]];
+    if (e.code === 'ArrowLeft') {
+      e.preventDefault();
+      if (fcIndex > 0) { fcIndex--; fcShowAns = false; renderFlashcard(); }
+    } else if (e.code === 'ArrowRight') {
+      e.preventDefault();
+      if (fcIndex < filtered.length - 1) { fcIndex++; fcShowAns = false; renderFlashcard(); }
+    } else if (e.code === 'Space') {
+      e.preventDefault();
+      fcShowAns = !fcShowAns;
+      renderFlashcard();
+    } else if (e.key === '1') {
+      setStatus(item.uid, 'new'); renderFlashcard();
+    } else if (e.key === '2') {
+      setStatus(item.uid, 'review'); renderFlashcard();
+    } else if (e.key === '3') {
+      setStatus(item.uid, 'known'); renderFlashcard();
+    } else if (e.key.toLowerCase() === 's') {
+      toggleStar(item.uid); renderFlashcard();
+    }
+  });
+
+  // Init
+  applyTheme(store.theme);
+  populateSources();
+  populateCats();
+  updateHeaderStats();
+  applyFilters();
+})();
+</script>
+</body>
+</html>
